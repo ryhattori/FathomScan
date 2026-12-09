@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- How FathomScan fits together: the instrument it drives, what it does, and
+     what it leaves on disk. Same palette as docs/banner.svg and the
+     application. Render with tools/make_docs_figures.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d2a3a"/>
+      <stop offset="1" stop-color="#0b1118"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="560" rx="20" fill="url(#ground)"/>
+
+  <g font-family="Segoe UI, Inter, system-ui, Helvetica Neue, Arial, sans-serif">
+    <text x="40" y="54" font-size="26" font-weight="700" fill="#e6edf3">How FathomScan fits together</text>
+    <text x="40" y="80" font-size="15" fill="#8b949e">One program drives the instrument, finds the tissue, focuses and images every field, and writes one stitched image per wavelength.</text>
+
+    <!-- ============================================================ card A -->
+    <rect x="40" y="104" width="380" height="428" rx="14" fill="#101821" stroke="#2b3847"/>
+    <text x="62" y="134" font-size="17" font-weight="700" fill="#e6edf3">The microscope</text>
+    <text x="62" y="154" font-size="13" fill="#8b949e">what it drives</text>
+
+    <!-- camera -->
+    <rect x="175" y="172" width="110" height="50" rx="8" fill="#1f2b38" stroke="#4b5f75"/>
+    <text x="230" y="194" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Camera</text>
+    <text x="230" y="212" font-size="11" fill="#8b949e" text-anchor="middle">FLIR Blackfly S</text>
+    <!-- tube -->
+    <rect x="223" y="222" width="14" height="150" fill="#18222e" stroke="#33414f"/>
+    <!-- filter turret -->
+    <rect x="186" y="262" width="88" height="34" rx="17" fill="#1f2b38" stroke="#4b5f75"/>
+    <text x="230" y="284" font-size="12.5" fill="#e6edf3" text-anchor="middle">Filters</text>
+    <!-- LEDs -->
+    <rect x="56" y="258" width="104" height="42" rx="8" fill="#1f2b38" stroke="#4b5f75"/>
+    <circle cx="74" cy="279" r="5.5" fill="#22d3ee"/>
+    <circle cx="89" cy="279" r="5.5" fill="#4ade80"/>
+    <circle cx="104" cy="279" r="5.5" fill="#f87171"/>
+    <text x="118" y="284" font-size="13" font-weight="600" fill="#e6edf3">LEDs</text>
+    <text x="108" y="318" font-size="11" fill="#8b949e" text-anchor="middle">385 · 473 · 568 nm</text>
+    <line x1="160" y1="279" x2="180" y2="279" stroke="#7dc0ff" stroke-width="2.5"/>
+    <polygon points="186,279 178,274 178,284" fill="#7dc0ff"/>
+    <!-- laser autofocus -->
+    <rect x="298" y="316" width="106" height="42" rx="8" fill="#1f2b38" stroke="#ff6b6b" stroke-opacity="0.75"/>
+    <text x="351" y="334" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">Laser AF</text>
+    <text x="351" y="350" font-size="10.5" fill="#8b949e" text-anchor="middle">Zaber HL04</text>
+    <polyline points="298,337 230,337 230,418" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="5,4"/>
+    <!-- objective + focus drive -->
+    <polygon points="202,372 258,372 247,408 213,408" fill="#2a3a4c" stroke="#5a7089"/>
+    <line x1="276" y1="374" x2="276" y2="406" stroke="#e6edf3" stroke-width="2"/>
+    <polygon points="276,366 270,376 282,376" fill="#e6edf3"/>
+    <polygon points="276,414 270,404 282,404" fill="#e6edf3"/>
+    <text x="290" y="395" font-size="12.5" fill="#e6edf3">Focus</text>
+    <text x="150" y="395" font-size="12.5" fill="#8b949e" text-anchor="end">Objective</text>
+    <!-- slide on the stage -->
+    <rect x="120" y="418" width="220" height="9" rx="2" fill="#9cc9ff" fill-opacity="0.28" stroke="#9cc9ff" stroke-opacity="0.5"/>
+    <rect x="100" y="430" width="260" height="28" rx="6" fill="#1f2b38" stroke="#4b5f75"/>
+    <text x="230" y="449" font-size="12.5" font-weight="600" fill="#e6edf3" text-anchor="middle">XY stage</text>
+    <line x1="160" y1="474" x2="300" y2="474" stroke="#e6edf3" stroke-width="2"/>
+    <polygon points="152,474 162,468 162,480" fill="#e6edf3"/>
+    <polygon points="308,474 298,468 298,480" fill="#e6edf3"/>
+    <text x="230" y="500" font-size="11.5" fill="#8b949e" text-anchor="middle">Stage, focus, LEDs, filters: one Zaber serial chain</text>
+    <text x="230" y="516" font-size="11.5" fill="#8b949e" text-anchor="middle">Camera on USB3 · laser autofocus on Ethernet</text>
+
+    <!-- arrows A <-> B -->
+    <text x="453" y="302" font-size="11" fill="#8b949e" text-anchor="middle">images</text>
+    <line x1="424" y1="310" x2="474" y2="310" stroke="#7dc0ff" stroke-width="2"/>
+    <polygon points="482,310 472,304 472,316" fill="#7dc0ff"/>
+    <line x1="432" y1="332" x2="482" y2="332" stroke="#7dc0ff" stroke-width="2"/>
+    <polygon points="424,332 434,326 434,338" fill="#7dc0ff"/>
+    <text x="453" y="352" font-size="11" fill="#8b949e" text-anchor="middle">control</text>
+
+    <!-- ============================================================ card B -->
+    <rect x="486" y="104" width="330" height="428" rx="14" fill="#10203a" stroke="#4a9eff" stroke-opacity="0.75"/>
+    <text x="508" y="134" font-size="17" font-weight="700" fill="#e6edf3">FathomScan</text>
+    <text x="508" y="154" font-size="13" fill="#8b949e">one program drives the whole instrument</text>
+
+    <rect x="506" y="172" width="290" height="80" rx="10" fill="#15283f" stroke="#2b4563"/>
+    <circle cx="536" cy="212" r="15" fill="#4a9eff"/>
+    <text x="536" y="217" font-size="14" font-weight="700" fill="#0b1118" text-anchor="middle">1</text>
+    <text x="562" y="206" font-size="14.5" font-weight="700" fill="#e6edf3">Finds the tissue</text>
+    <text x="562" y="226" font-size="12" fill="#8b949e">a quick survey of the slides proposes</text>
+    <text x="562" y="242" font-size="12" fill="#8b949e">the smallest areas that hold the sections</text>
+
+    <rect x="506" y="262" width="290" height="80" rx="10" fill="#15283f" stroke="#2b4563"/>
+    <circle cx="536" cy="302" r="15" fill="#4a9eff"/>
+    <text x="536" y="307" font-size="14" font-weight="700" fill="#0b1118" text-anchor="middle">2</text>
+    <text x="562" y="296" font-size="14.5" font-weight="700" fill="#e6edf3">Focuses by prediction</text>
+    <text x="562" y="316" font-size="12" fill="#8b949e">each field predicted from its neighbors,</text>
+    <text x="562" y="332" font-size="12" fill="#8b949e">checked on the image as far as needed</text>
+
+    <rect x="506" y="352" width="290" height="80" rx="10" fill="#15283f" stroke="#2b4563"/>
+    <circle cx="536" cy="392" r="15" fill="#4a9eff"/>
+    <text x="536" y="397" font-size="14" font-weight="700" fill="#0b1118" text-anchor="middle">3</text>
+    <text x="562" y="386" font-size="14.5" font-weight="700" fill="#e6edf3">Images every channel</text>
+    <text x="562" y="406" font-size="12" fill="#8b949e">one lamp at a time, each with its</text>
+    <text x="562" y="422" font-size="12" fill="#8b949e">own exposure and gain</text>
+
+    <rect x="506" y="442" width="290" height="80" rx="10" fill="#15283f" stroke="#2b4563"/>
+    <circle cx="536" cy="482" r="15" fill="#4a9eff"/>
+    <text x="536" y="487" font-size="14" font-weight="700" fill="#0b1118" text-anchor="middle">4</text>
+    <text x="562" y="476" font-size="14.5" font-weight="700" fill="#e6edf3">Stitches while it scans</text>
+    <text x="562" y="496" font-size="12" fill="#8b949e">fields registered on their seams;</text>
+    <text x="562" y="512" font-size="12" fill="#8b949e">slide on disk seconds after the end</text>
+
+    <!-- arrow B -> C -->
+    <text x="849" y="310" font-size="11" fill="#8b949e" text-anchor="middle">writes</text>
+    <line x1="820" y1="320" x2="870" y2="320" stroke="#7dc0ff" stroke-width="2"/>
+    <polygon points="878,320 868,314 868,326" fill="#7dc0ff"/>
+
+    <!-- ============================================================ card C -->
+    <rect x="882" y="104" width="278" height="428" rx="14" fill="#101821" stroke="#2b3847"/>
+    <text x="904" y="134" font-size="17" font-weight="700" fill="#e6edf3">What you get</text>
+    <text x="904" y="154" font-size="13" fill="#8b949e">one folder per scan</text>
+
+    <!-- stitched: three pages fanned -->
+    <g>
+      <rect x="912" y="176" width="30" height="38" rx="3" fill="#1f2b38" stroke="#f87171"/>
+      <rect x="906" y="182" width="30" height="38" rx="3" fill="#1f2b38" stroke="#4ade80"/>
+      <rect x="900" y="188" width="30" height="38" rx="3" fill="#1f2b38" stroke="#22d3ee"/>
+    </g>
+    <text x="956" y="196" font-size="13.5" font-weight="700" fill="#e6edf3">Stitched slide</text>
+    <text x="956" y="214" font-size="11.5" fill="#8b949e">stitched_ch385.tif, …473, …568</text>
+    <text x="956" y="230" font-size="11.5" fill="#8b949e">16-bit, with its pixel size</text>
+
+    <rect x="900" y="262" width="30" height="38" rx="3" fill="#1f2b38" stroke="#8b949e"/>
+    <text x="956" y="276" font-size="13.5" font-weight="700" fill="#e6edf3">acquisition.json</text>
+    <text x="956" y="294" font-size="11.5" fill="#8b949e">every setting; each field's</text>
+    <text x="956" y="310" font-size="11.5" fill="#8b949e">position, focus and time</text>
+
+    <rect x="900" y="342" width="30" height="38" rx="3" fill="#1f2b38" stroke="#8b949e"/>
+    <text x="956" y="356" font-size="13.5" font-weight="700" fill="#e6edf3">records.jsonl</text>
+    <text x="956" y="374" font-size="11.5" fill="#8b949e">one line per image, flushed</text>
+    <text x="956" y="390" font-size="11.5" fill="#8b949e">as it goes - survives a crash</text>
+
+    <g>
+      <rect x="900" y="422" width="14" height="12" rx="2" fill="#1f2b38" stroke="#8b949e"/>
+      <rect x="916" y="422" width="14" height="12" rx="2" fill="#1f2b38" stroke="#8b949e"/>
+      <rect x="900" y="436" width="14" height="12" rx="2" fill="#1f2b38" stroke="#8b949e"/>
+      <rect x="916" y="436" width="14" height="12" rx="2" fill="#1f2b38" stroke="#8b949e"/>
+      <rect x="900" y="450" width="14" height="12" rx="2" fill="#1f2b38" stroke="#8b949e"/>
+      <rect x="916" y="450" width="14" height="12" rx="2" fill="#1f2b38" stroke="#8b949e"/>
+    </g>
+    <text x="956" y="436" font-size="13.5" font-weight="700" fill="#e6edf3">Single fields (optional)</text>
+    <text x="956" y="454" font-size="11.5" fill="#8b949e">rNNN_cNNN_chWWW.tif, plus</text>
+    <text x="956" y="470" font-size="11.5" fill="#8b949e">Fiji TileConfiguration files</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="559" rx="19.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+</svg>

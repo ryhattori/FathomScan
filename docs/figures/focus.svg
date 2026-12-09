@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Two ways to find focus: the laser locks on the coverslip, the image sweep
+     finds the tissue under it. Render with tools/make_docs_figures.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540">
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d2a3a"/>
+      <stop offset="1" stop-color="#0b1118"/>
+    </linearGradient>
+    <linearGradient id="tissue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1c4a40"/>
+      <stop offset="0.5" stop-color="#2f7a64"/>
+      <stop offset="1" stop-color="#1c4a40"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="540" rx="20" fill="url(#ground)"/>
+
+  <g font-family="Segoe UI, Inter, system-ui, Helvetica Neue, Arial, sans-serif">
+    <text x="40" y="54" font-size="26" font-weight="700" fill="#e6edf3">Two ways to find focus</text>
+    <text x="40" y="80" font-size="15" fill="#8b949e">The laser finds the glass in milliseconds; only the image can find the specimen. FathomScan uses each for what it is good at.</text>
+
+    <!-- ===================================================== side view -->
+    <rect x="40" y="104" width="580" height="412" rx="14" fill="#101821" stroke="#2b3847"/>
+    <text x="62" y="134" font-size="17" font-weight="700" fill="#e6edf3">One field, seen from the side</text>
+    <text x="62" y="154" font-size="13" fill="#8b949e">not to scale</text>
+
+    <!-- objective and its light cone -->
+    <polygon points="250,176 370,176 344,226 276,226" fill="#2a3a4c" stroke="#5a7089"/>
+    <text x="238" y="206" font-size="13" fill="#8b949e" text-anchor="end">Objective</text>
+    <polygon points="282,226 338,226 310,302" fill="#7dc0ff" fill-opacity="0.12"/>
+
+    <!-- the stack -->
+    <rect x="150" y="256" width="320" height="16" fill="#9cc9ff" fill-opacity="0.22" stroke="#9cc9ff" stroke-opacity="0.45"/>
+    <rect x="150" y="272" width="320" height="16" fill="#9cc9ff" fill-opacity="0.06"/>
+    <rect x="150" y="288" width="320" height="28" fill="url(#tissue)"/>
+    <g fill="#8ff0c8" fill-opacity="0.5">
+      <circle cx="172" cy="296" r="2"/><circle cx="196" cy="307" r="2"/><circle cx="221" cy="298" r="2"/>
+      <circle cx="248" cy="309" r="2"/><circle cx="270" cy="295" r="2"/><circle cx="352" cy="306" r="2"/>
+      <circle cx="378" cy="296" r="2"/><circle cx="404" cy="309" r="2"/><circle cx="428" cy="299" r="2"/>
+      <circle cx="452" cy="307" r="2"/>
+    </g>
+    <rect x="150" y="316" width="320" height="30" fill="#9cc9ff" fill-opacity="0.16" stroke="#9cc9ff" stroke-opacity="0.35"/>
+    <text x="140" y="268" font-size="12.5" fill="#9cc9ff" text-anchor="end">coverslip</text>
+    <text x="140" y="307" font-size="12.5" fill="#4ade80" text-anchor="end">tissue</text>
+    <text x="140" y="336" font-size="12.5" fill="#8b949e" text-anchor="end">slide</text>
+
+    <!-- the laser, reflecting off the first air-glass surface -->
+    <line x1="150" y1="256" x2="470" y2="256" stroke="#ff6b6b" stroke-width="2"/>
+    <polyline points="296,226 310,256 324,226" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="5,3"/>
+    <circle cx="310" cy="256" r="4" fill="#ff6b6b"/>
+    <text x="140" y="248" font-size="12.5" fill="#ff6b6b" text-anchor="end">laser locks here</text>
+
+    <!-- the image sweep: planes through the tissue, the sharpest solid -->
+    <g stroke="#7dc0ff" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.75">
+      <line x1="180" y1="278" x2="440" y2="278"/>
+      <line x1="180" y1="290" x2="440" y2="290"/>
+      <line x1="180" y1="314" x2="440" y2="314"/>
+      <line x1="180" y1="326" x2="440" y2="326"/>
+    </g>
+    <line x1="180" y1="302" x2="440" y2="302" stroke="#e6edf3" stroke-width="2.5"/>
+
+    <!-- the offset the laser cannot know -->
+    <line x1="484" y1="256" x2="484" y2="302" stroke="#e6edf3" stroke-width="1.5"/>
+    <line x1="478" y1="256" x2="490" y2="256" stroke="#e6edf3" stroke-width="1.5"/>
+    <line x1="478" y1="302" x2="490" y2="302" stroke="#e6edf3" stroke-width="1.5"/>
+    <text x="498" y="268" font-size="13" font-weight="700" fill="#e6edf3">the offset</text>
+    <text x="498" y="285" font-size="12" fill="#8b949e">40-90 µm here,</text>
+    <text x="498" y="301" font-size="12" fill="#8b949e">differs per slide</text>
+
+    <!-- what each is -->
+    <line x1="62" y1="386" x2="92" y2="386" stroke="#ff6b6b" stroke-width="2.5"/>
+    <text x="102" y="391" font-size="14.5" font-weight="700" fill="#e6edf3">Laser (Zaber HL04)</text>
+    <text x="62" y="413" font-size="12.5" fill="#8b949e">Locks on the top of the coverslip in milliseconds, on any field - even an</text>
+    <text x="62" y="430" font-size="12.5" fill="#8b949e">empty one. It never sees the tissue, so the offset has to be measured.</text>
+    <line x1="62" y1="458" x2="92" y2="458" stroke="#7dc0ff" stroke-width="2.5" stroke-dasharray="6,4"/>
+    <text x="102" y="463" font-size="14.5" font-weight="700" fill="#e6edf3">Image sweep</text>
+    <text x="62" y="485" font-size="12.5" fill="#8b949e">Steps focus through the tissue and keeps the sharpest frame. Slower, but</text>
+    <text x="62" y="502" font-size="12.5" fill="#8b949e">it looks at the thing you actually want in focus.</text>
+
+    <!-- ===================================================== sharpness -->
+    <rect x="650" y="104" width="510" height="412" rx="14" fill="#101821" stroke="#2b3847"/>
+    <text x="672" y="134" font-size="17" font-weight="700" fill="#e6edf3">Sharpness along the sweep</text>
+    <text x="672" y="154" font-size="13" fill="#8b949e">full sweep: 120 µm in 9 planes; a check takes 3-5, 15 µm apart</text>
+
+    <line x1="690" y1="290" x2="1130" y2="290" stroke="#4b5f75" stroke-width="1.5"/>
+    <line x1="690" y1="290" x2="690" y2="180" stroke="#4b5f75" stroke-width="1.5"/>
+    <text x="1130" y="308" font-size="12" fill="#8b949e" text-anchor="end">focus position</text>
+    <text x="676" y="238" font-size="12" fill="#8b949e" text-anchor="middle" transform="rotate(-90 676 238)">sharpness</text>
+    <line x1="905" y1="196" x2="905" y2="290" stroke="#e6edf3" stroke-opacity="0.35" stroke-dasharray="4,4"/>
+    <polyline fill="none" stroke="#7dc0ff" stroke-width="2.5"
+      points="700,290.0 710,289.9 720,289.8 730,289.7 740,289.3 750,288.8 760,288.0 770,286.6 780,284.4 790,281.3 800,277.0 810,271.2 820,263.7 830,254.7 840,244.2 850,232.8 860,221.2 870,210.3 880,200.9 890,194.1 900,190.5 910,190.5 920,194.1 930,200.9 940,210.3 950,221.2 960,232.8 970,244.2 980,254.7 990,263.7 1000,271.2 1010,277.0 1020,281.3 1030,284.4 1040,286.6 1050,288.0 1060,288.8 1070,289.3 1080,289.7 1090,289.8 1100,289.9 1110,290.0 1120,290.0"/>
+    <g fill="#0b1118" stroke="#7dc0ff" stroke-width="2">
+      <circle cx="785" cy="283.0" r="5.5"/>
+      <circle cx="815" cy="267.5" r="5.5"/>
+      <circle cx="845" cy="238.6" r="5.5"/>
+      <circle cx="875" cy="205.6" r="5.5"/>
+      <circle cx="935" cy="205.6" r="5.5"/>
+      <circle cx="965" cy="238.6" r="5.5"/>
+      <circle cx="995" cy="267.5" r="5.5"/>
+      <circle cx="1025" cy="283.0" r="5.5"/>
+    </g>
+    <circle cx="905" cy="190" r="7" fill="#7dc0ff" stroke="#e6edf3" stroke-width="2"/>
+    <text x="918" y="186" font-size="12.5" fill="#e6edf3">sharpest plane</text>
+
+    <text x="672" y="342" font-size="15" font-weight="700" fill="#e6edf3">When the laser is used</text>
+    <text x="672" y="361" font-size="12" fill="#8b949e">the Laser AF setting; the image sweep runs in every mode</text>
+
+    <rect x="672" y="376" width="116" height="26" rx="13" fill="#15283f" stroke="#4a9eff"/>
+    <text x="730" y="394" font-size="13" font-weight="700" fill="#7dc0ff" text-anchor="middle">seed (default)</text>
+    <text x="802" y="387" font-size="12" fill="#e6edf3">if the image seeds find nothing, or the plane is lost;</text>
+    <text x="802" y="403" font-size="12" fill="#8b949e">the neighbors predict everything else</text>
+
+    <rect x="672" y="422" width="116" height="26" rx="13" fill="#15283f" stroke="#2b4563"/>
+    <text x="730" y="440" font-size="13" font-weight="700" fill="#7dc0ff" text-anchor="middle">every</text>
+    <text x="802" y="433" font-size="12" fill="#e6edf3">before every field</text>
+    <text x="802" y="449" font-size="12" fill="#8b949e">the conventional arrangement, and slower</text>
+
+    <rect x="672" y="468" width="116" height="26" rx="13" fill="#15283f" stroke="#2b4563"/>
+    <text x="730" y="486" font-size="13" font-weight="700" fill="#7dc0ff" text-anchor="middle">off</text>
+    <text x="802" y="479" font-size="12" fill="#e6edf3">never - focus from the image alone</text>
+    <text x="802" y="495" font-size="12" fill="#8b949e">also what happens with no laser fitted</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="539" rx="19.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+</svg>

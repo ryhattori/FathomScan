@@ -1,0 +1,117 @@
+site_name: FathomScan
+site_description: User manual of FathomScan, whole-slide fluorescence scanning for the Zaber Nucleus microscope
+site_author: Ryoma Hattori
+repo_url: https://github.com/ryhattori/FathomScan
+repo_name: ryhattori/FathomScan
+# Help > User manual opens the built site straight from disk (file://), so pages link to
+# page.html files rather than folders.
+use_directory_urls: false
+# Built into the fathomscan package, so the manual ships inside the wheel and Help > User manual
+# works on any install (python tools/docs/build_site.py --release).
+site_dir: fathomscan/site
+# MANUAL.md is the list of pages for readers on GitHub; the SVGs are the figures' sources.
+exclude_docs: |
+  MANUAL.md
+  figures/*.svg
+  banner.svg
+
+theme:
+  name: material
+  # System fonts: no request to Google Fonts, so pages render the same offline.
+  font: false
+  logo: assets/fathomscan.svg
+  favicon: assets/fathomscan.svg
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.path
+    - navigation.top
+    - navigation.tracking
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - Get started:
+      - How FathomScan works: how_it_works.md
+      - Installing: installation.md
+      - The window: main_window.md
+  - Scan:
+      - The scan:
+          - A scan, step by step: scan.md
+          - Find the tissue: find_tissue.md
+          - 'One click: find, scan and register': one_click.md
+      - Settings:
+          - Calibration: calibration.md
+          - Focus: focus.md
+          - Binning: binning.md
+          - Speed: speed.md
+      - Results:
+          - Output: output.md
+          - Example images: examples.md
+  - Brain atlas:
+      - Brain atlas registration: atlas.md
+      - Bleed-through: bleed_through.md
+      - The brain in 3D: brain_3d.md
+  - Reference:
+      - Troubleshooting: troubleshooting.md
+      - Settings and files: files.md
+      - For developers: developers.md
+      - Building these docs: building_docs.md
+
+plugins:
+  - search
+  # Search from file:// (Help > User manual): the index is written as a script, and the worker
+  # shim below replaces the web worker browsers refuse to start from a file.
+  - offline
+
+extra:
+  generator: false
+  # A local copy, so nothing is fetched from unpkg.com; the offline plugin looks for
+  # "iframe-worker" in this list before adding its own online one.
+  polyfills:
+    - assets/javascripts/iframe-worker-shim.js
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - assets/javascripts/zoom.js
+
+validation:
+  omitted_files: warn
+  not_found: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences

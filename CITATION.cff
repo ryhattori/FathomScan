@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "FathomScan: one-click adaptive whole-slide fluorescence scanning"
+message: "If you use FathomScan in work you publish, please cite the manuscript below."
+type: software
+authors:
+  - given-names: Ryoma
+    family-names: Hattori
+    affiliation: "University of Florida"
+repository-code: "https://github.com/ryhattori/FathomScan"
+license: GPL-3.0-or-later
+version: 1.0.0
+abstract: >-
+  FathomScan turns a motorized microscope (Zaber Nucleus) into an adaptive
+  whole-slide fluorescence scanner. One program drives the stage, focus,
+  illuminator, filter turret and camera. It finds the tissue on the slides,
+  predicts each field's focus from its neighbors and checks the prediction on
+  the image, registers every seam and writes the stitched, illumination-corrected
+  slide while the scan runs, and hands brain sections to DEPTH for registration
+  to a 3D atlas.
+preferred-citation:
+  type: unpublished
+  title: "From slides to atlas in minutes: adaptive slide scanning and damage-robust 3D brain registration"
+  authors:
+    - given-names: Ryoma
+      family-names: Hattori
+  notes: "Manuscript in preparation"

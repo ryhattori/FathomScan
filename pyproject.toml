@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fathomscan"
+version = "1.0.0"
+description = "Multi-channel tile-scan acquisition and stitching for whole-slide fluorescence microscopy on a Zaber Nucleus stage"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Ryoma Hattori" }]
+keywords = [
+    "microscopy", "whole-slide-imaging", "tile-scan", "stitching",
+    "fluorescence", "zaber", "spinnaker", "neuroscience",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+# PySpin is deliberately ABSENT. Teledyne FLIR's Spinnaker Python wheel is not
+# on PyPI and cannot be redistributed, so it has to be installed by hand from
+# their SDK download - see the README. FathomScan imports without it and can
+# still open and stitch scans that were captured earlier; only the camera
+# itself is unavailable.
+dependencies = [
+    "PySide6>=6.5",
+    # Capped below 2 because the Spinnaker Python wheel is built against
+    # the NumPy 1.x ABI: installing NumPy 2 alongside it makes PySpin
+    # fail to import, which takes the camera with it.
+    "numpy>=1.24,<2",
+    "scipy>=1.10",
+    "tifffile>=2023.7.10",
+    "zaber-motion>=7.0",
+    # Draws the atlas outlines' hulls and polygons (atlas._hull_mask, the snap to the tissue) and writes PNGs.
+    "Pillow>=9.0",
+    # Compiles the stitcher's inner loop (fathomscan/_render_kernel.py): a
+    # whole-slide stitched file in seconds rather than tens of seconds.
+    # Without it the same pixels are drawn by numpy, only slower.
+    "numba>=0.59",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.5"]
+# Building the manual (docs/ -> fathomscan/site): python tools/docs/build_site.py --release
+docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.7,<10"]
+# The atlas part (File > Register sections to an atlas, the brain in 3D, "Then register the brain sections to an
+# atlas") is DEPTH's application, with its networks (onnxruntime on the CPU, no GPU needed): pip install -e .[atlas].
+# Optional: without it FathomScan scans, stitches and shows, and says what to install when the atlas is asked for
+# (fathomscan/_depth.py).
+atlas = ["depth-registration[gui] @ git+https://github.com/ryhattori/DEPTH.git"]
+
+[project.urls]
+Source = "https://github.com/ryhattori/FathomScan"
+Issues = "https://github.com/ryhattori/FathomScan/issues"
+
+# gui-scripts, not console-scripts: on Windows this produces a launcher that
+# opens no console window behind the application.
+[project.gui-scripts]
+fathomscan = "fathomscan.gui:main"
+
+[tool.setuptools]
+packages = ["fathomscan"]
+
+[tool.setuptools.package-data]
+# site/: the manual as a built website, which Help > User manual opens (fathomscan/manual.py)
+fathomscan = ["assets/*", "site/**/*", "site/.sources"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"

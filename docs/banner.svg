@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FathomScan README banner.
+
+     The application mark is "Lit Field": nine tiles in a lattice with one of
+     them exposed. This extends that idea sideways into what the software
+     actually does - a field of tiles across a slide, one column lit as the
+     scan sweeps through it, the lattice dissolving toward the right because
+     the scan has not reached there yet.
+
+     Same palette as the mark and the application itself (widgets.py): the
+     navy ground, the #4a9eff accent, #e6edf3 text, #8b949e for secondary.
+     Regenerate the PNG with tools/make_banner.py after any edit - the README
+     points at the PNG so it renders identically everywhere. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d2a3a"/>
+      <stop offset="1" stop-color="#0b1118"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dc0ff"/>
+      <stop offset="1" stop-color="#3d86ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4a9eff" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#4a9eff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- The field fades out to the right: the part of the slide the scan has
+         not covered yet. -->
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fadeout">
+      <rect x="790" y="0" width="410" height="300" fill="url(#fade)"/>
+    </mask>
+  </defs>
+
+  <rect width="1200" height="300" rx="20" fill="url(#ground)"/>
+
+  <!-- The field being scanned. Four rows of tiles marching off to the right,
+       dissolving as they go. -->
+  <g mask="url(#fadeout)">
+    <g fill="#2b3847">
+      <rect x="820" y="42" width="46" height="46" rx="10"/>
+      <rect x="882" y="42" width="46" height="46" rx="10"/>
+      <rect x="944" y="42" width="46" height="46" rx="10"/>
+      <rect x="1006" y="42" width="46" height="46" rx="10"/>
+      <rect x="1068" y="42" width="46" height="46" rx="10"/>
+      <rect x="1130" y="42" width="46" height="46" rx="10"/>
+      <rect x="820" y="104" width="46" height="46" rx="10"/>
+      <rect x="882" y="104" width="46" height="46" rx="10"/>
+      <rect x="1006" y="104" width="46" height="46" rx="10"/>
+      <rect x="1068" y="104" width="46" height="46" rx="10"/>
+      <rect x="1130" y="104" width="46" height="46" rx="10"/>
+      <rect x="820" y="166" width="46" height="46" rx="10"/>
+      <rect x="882" y="166" width="46" height="46" rx="10"/>
+      <rect x="1006" y="166" width="46" height="46" rx="10"/>
+      <rect x="1068" y="166" width="46" height="46" rx="10"/>
+      <rect x="1130" y="166" width="46" height="46" rx="10"/>
+      <rect x="820" y="228" width="46" height="46" rx="10"/>
+      <rect x="882" y="228" width="46" height="46" rx="10"/>
+      <rect x="944" y="228" width="46" height="46" rx="10"/>
+      <rect x="1006" y="228" width="46" height="46" rx="10"/>
+      <rect x="1068" y="228" width="46" height="46" rx="10"/>
+      <rect x="1130" y="228" width="46" height="46" rx="10"/>
+    </g>
+
+    <!-- The column under exposure, and its glow. One lit tile is the mark. -->
+    <circle cx="967" cy="150" r="132" fill="url(#glow)"/>
+    <rect x="944" y="104" width="46" height="46" rx="10" fill="url(#beam)"/>
+    <rect x="944" y="166" width="46" height="46" rx="10" fill="url(#beam)"/>
+  </g>
+
+  <!-- The application mark, on its own badge as in the icon. -->
+  <g transform="translate(56,74) scale(0.5977)">
+    <rect x="8" y="8" width="240" height="240" rx="56" fill="#141c26"/>
+    <circle cx="128" cy="128" r="86" fill="url(#glow)"/>
+    <g fill="#33414f">
+      <rect x="24" y="24" width="56" height="56" rx="12"/>
+      <rect x="100" y="24" width="56" height="56" rx="12"/>
+      <rect x="176" y="24" width="56" height="56" rx="12"/>
+      <rect x="24" y="100" width="56" height="56" rx="12"/>
+      <rect x="176" y="100" width="56" height="56" rx="12"/>
+      <rect x="24" y="176" width="56" height="56" rx="12"/>
+      <rect x="100" y="176" width="56" height="56" rx="12"/>
+      <rect x="176" y="176" width="56" height="56" rx="12"/>
+    </g>
+    <rect x="100" y="100" width="56" height="56" rx="12" fill="url(#beam)"/>
+    <rect x="8.5" y="8.5" width="239" height="239" rx="55.5" fill="none"
+          stroke="#ffffff" stroke-opacity="0.10"/>
+  </g>
+
+  <g font-family="Segoe UI, Inter, system-ui, Helvetica Neue, Arial, sans-serif">
+    <text x="248" y="148" font-size="66" font-weight="700" fill="#e6edf3"
+          letter-spacing="-0.5">FathomScan</text>
+    <text x="251" y="188" font-size="21" fill="#8b949e">
+      Tile-scan acquisition and stitching for whole-slide fluorescence microscopy
+    </text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="19.5" fill="none"
+        stroke="#ffffff" stroke-opacity="0.08"/>
+</svg>

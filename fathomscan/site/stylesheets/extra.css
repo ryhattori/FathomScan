@@ -1,0 +1,295 @@
+:root {
+  --md-primary-fg-color: #17406d;
+  --md-primary-fg-color--light: #2f6aa8;
+  --md-primary-fg-color--dark: #0f2d4f;
+  --md-accent-fg-color: #1f9d8a;
+  --docs-frame: #d0d7e2;
+}
+
+[data-md-color-scheme="slate"] {
+  --docs-frame: #3a4150;
+}
+
+/* Home page hero: logo beside the introduction. */
+.docs-hero {
+  display: grid;
+  grid-template-columns: minmax(120px, 170px) 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 1rem 0 1.5rem;
+}
+
+.docs-hero img {
+  width: 100%;
+  max-width: 170px;
+  border-radius: 18px;
+}
+
+@media (max-width: 720px) {
+  .docs-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .docs-hero img {
+    max-width: 120px;
+  }
+}
+
+/* Screenshots of the GUI: a thin frame so the dark window reads as a picture on either theme. */
+.md-typeset img.screenshot {
+  border: 1px solid var(--docs-frame);
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  max-width: 100%;
+  height: auto;
+}
+
+/* Diagrams carry their own light card. */
+.md-typeset img.diagram {
+  display: block;
+  margin: 0.6rem auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.md-typeset figure {
+  margin: 1rem auto 1.4rem;
+}
+
+.md-typeset figcaption {
+  max-width: 44rem;
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Wider pages on wide screens, so tables have room. */
+.md-grid {
+  max-width: 82rem;
+}
+
+/* Tables fill the column and wrap instead of scrolling sideways. */
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.55em 0.9em;
+  vertical-align: top;
+}
+
+.md-typeset table:not([class]) th {
+  white-space: nowrap;
+}
+
+/* Long file names and option names may break anywhere rather than widen the table. */
+.md-typeset table:not([class]) code {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background: var(--md-default-fg-color--lightest);
+}
+
+/* Phones: a smaller font so two or three columns still fit. */
+@media (max-width: 600px) {
+  .md-typeset table:not([class]) {
+    font-size: 0.68rem;
+  }
+
+  .md-typeset table:not([class]) th,
+  .md-typeset table:not([class]) td {
+    padding: 0.45em 0.5em;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .md-typeset table:not([class]) th {
+    white-space: normal;
+    min-width: 0;
+  }
+}
+
+/* A numbered badge in running text, matching the badges in the screenshots. */
+.md-typeset .badge {
+  display: inline-block;
+  min-width: 1.35em;
+  padding: 0 0.3em;
+  border-radius: 1em;
+  background: #f5a623;
+  color: #111316;
+  font-weight: 700;
+  font-size: 0.8em;
+  text-align: center;
+  line-height: 1.35em;
+}
+
+/* Keyboard keys a little more visible in tables. */
+.md-typeset .keys kbd {
+  font-size: 0.85em;
+}
+
+/* Grid cards on the home page. */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  border-radius: 8px;
+}
+
+/* Meet the cast: the characters at their own size, centered, never stretched past it */
+img.cast { display: block; margin: 0.5rem auto 1rem; max-width: 100%; height: auto; }
+
+/* "Where to find it": the first box of most pages -- where in the app the page's controls are. */
+:root {
+  --md-admonition-icon--where: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 11.5A2.5 2.5 0 0 1 9.5 9 2.5 2.5 0 0 1 12 6.5 2.5 2.5 0 0 1 14.5 9a2.5 2.5 0 0 1-2.5 2.5M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7"/></svg>');
+}
+
+.md-typeset .admonition.where,
+.md-typeset details.where {
+  border-color: var(--md-primary-fg-color);
+}
+
+.md-typeset .where > .admonition-title,
+.md-typeset .where > summary {
+  background-color: rgba(38, 59, 143, 0.1);
+}
+
+.md-typeset .where > .admonition-title::before,
+.md-typeset .where > summary::before {
+  background-color: var(--md-primary-fg-color);
+  -webkit-mask-image: var(--md-admonition-icon--where);
+  mask-image: var(--md-admonition-icon--where);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition.where {
+  border-color: #8c9eff;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .where > .admonition-title::before {
+  background-color: #8c9eff;
+}
+
+/* Screenshots and diagrams open full size when clicked (assets/javascripts/zoom.js). */
+.md-typeset img.screenshot,
+.md-typeset img.diagram {
+  cursor: zoom-in;
+}
+
+.docs-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: auto;
+  padding: 2.5rem 1rem;
+  background: rgba(10, 12, 18, 0.88);
+  cursor: zoom-out;
+}
+
+.docs-zoom img {
+  max-width: none;
+  height: auto;
+  margin: auto;
+  border-radius: 6px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
+  background: #fff;
+}
+
+.docs-zoom img.fit {
+  max-width: 96vw;
+  max-height: none;
+}
+
+.docs-zoom .docs-zoom-caption {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.5rem 1rem;
+  color: #e5e7eb;
+  font-size: 0.7rem;
+  text-align: center;
+  background: rgba(10, 12, 18, 0.7);
+  pointer-events: none;
+}
+
+/* Home page: the three first steps, as a numbered strip. */
+.docs-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin: 0.4rem 0 1.6rem;
+}
+
+.md-typeset a.docs-step {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.6rem;
+  align-items: center;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--docs-frame);
+  border-radius: 10px;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.md-typeset a.docs-step:hover {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+.docs-step .n {
+  grid-row: 1 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--md-primary-fg-color);
+  color: #fff;
+  font-weight: 700;
+}
+
+.docs-step .t {
+  font-weight: 700;
+}
+
+.docs-step .d {
+  font-size: 0.68rem;
+  color: var(--md-default-fg-color--light);
+}
+
+@media (max-width: 720px) {
+  .docs-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The home page: the banner, then the introduction in larger text. */
+.docs-hero {
+  display: block;
+  font-size: 0.9rem;
+  max-width: 52rem;
+}
+
+.md-typeset img.banner {
+  display: block;
+  margin: 0 auto 1rem;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Several screenshots side by side in one paragraph. */
+.md-typeset p > img.screenshot + img.screenshot {
+  margin-left: 0.5%;
+}

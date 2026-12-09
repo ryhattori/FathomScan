@@ -1,0 +1,30 @@
+# The versions the installers pin (build_installer.py holds `uv pip compile` to these): those of the environment
+# FathomScan and DEPTH are run and tested in (Python 3.10). A package not listed takes its newest version that fits.
+# The same file is in both repositories.
+coloredlogs==15.0.1
+flatbuffers==25.12.19
+humanfriendly==10.0
+imageio==2.38.0
+lazy-loader==0.6
+llvmlite==0.43.0
+mpmath==1.3.0
+networkx==3.4.2
+numba==0.60.0
+numpy==1.26.4
+onnxruntime==1.23.2
+packaging==26.3
+pillow==12.3.0
+protobuf==7.36.2
+pyreadline3==3.5.6
+pyside6==6.11.1
+pyside6-addons==6.11.1
+pyside6-essentials==6.11.1
+reactivex==4.1.0
+scikit-image==0.25.2
+scipy==1.13.1
+shiboken6==6.11.1
+sympy==1.14.0
+tifffile==2025.5.10
+tomli==2.4.1
+typing-extensions==4.16.0
+zaber-motion==10.0.0

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+.venv/
+venv/
+
+# Scan output and instrument state. FathomScan writes these under the user's
+# Documents by default, but never commit them if a path is ever pointed here:
+# a single run is hundreds of megabytes of TIFF, and calibration.json is
+# specific to one microscope.
+*.tif
+*.tiff
+*.part.tif
+calibration.json
+settings.ini
+fathomscan.log
+flat_reference_*.npy
+dark_reference_*.npz
+records.jsonl
+acquisition.json
+TileConfiguration*.txt
+.square_camera_history.json
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+tools/docs/out/

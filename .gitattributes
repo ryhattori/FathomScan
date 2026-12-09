@@ -1,0 +1,18 @@
+# Normalise to LF in the repository, whatever the contributor's platform does
+# locally. Without this, every clone on Windows can produce a diff of the whole
+# file the first time it is touched.
+* text=auto eol=lf
+
+# These two are executed by Windows itself and are safest with CRLF. A .reg
+# file in particular is parsed by the registry editor, not by a shell.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.reg text eol=crlf
+
+# Binary assets git must not try to convert
+*.png binary
+*.ico binary
+*.tif binary
+*.tiff binary
+*.npy binary
+*.npz binary

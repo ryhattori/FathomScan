@@ -1,0 +1,2288 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="User manual of FathomScan, whole-slide fluorescence scanning for the Zaber Nucleus microscope">
+      
+      
+        <meta name="author" content="Ryoma Hattori">
+      
+      
+      
+        <link rel="prev" href="examples.html">
+      
+      
+        <link rel="next" href="bleed_through.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/fathomscan.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Brain atlas registration - FathomScan</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="assets/javascripts/iframe-worker-shim.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/extra.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#brain-atlas-registration" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="FathomScan" class="md-header__button md-logo" aria-label="FathomScan" data-md-component="logo">
+      
+  <img src="assets/fathomscan.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FathomScan
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Brain atlas registration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ryhattori/FathomScan" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ryhattori/FathomScan
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="how_it_works.html" class="md-tabs__link">
+          
+  
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="scan.html" class="md-tabs__link">
+          
+  
+  
+  Scan
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="atlas.html" class="md-tabs__link">
+          
+  
+  
+  Brain atlas
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="troubleshooting.html" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="FathomScan" class="md-nav__button md-logo" aria-label="FathomScan" data-md-component="logo">
+      
+  <img src="assets/fathomscan.svg" alt="logo">
+
+    </a>
+    FathomScan
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ryhattori/FathomScan" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ryhattori/FathomScan
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="how_it_works.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How FathomScan works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="installation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="main_window.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The window
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The scan
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The scan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A scan, step by step
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="find_tissue.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Find the tissue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="one_click.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One click: find, scan and register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Settings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="calibration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="focus.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="binning.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Binning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="speed.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Results
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="output.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Example images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brain atlas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Brain atlas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brain atlas registration
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="atlas.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brain atlas registration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#opening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opening
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The window
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#straight-after-a-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Straight after a scan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-series-of-slides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A series of slides
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-atlas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The atlas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The sections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-plane-they-were-cut-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The plane they were cut in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#placing-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Placing them
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sections-to-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sections to check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sections-in-pieces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sections in pieces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sections-out-of-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sections out of line
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#snapping-the-outlines-to-the-tissue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapping the outlines to the tissue
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correcting-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correcting them
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming regions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#left-and-right-and-sections-face-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Left and right, and sections face down
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measuring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measuring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pictures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pictures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#more" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bleed_through.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bleed-through
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="brain_3d.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The brain in 3D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="troubleshooting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="files.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings and files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="developers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For developers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="building_docs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building these docs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#opening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opening
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The window
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#straight-after-a-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Straight after a scan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-series-of-slides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A series of slides
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-atlas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The atlas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The sections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-plane-they-were-cut-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The plane they were cut in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#placing-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Placing them
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sections-to-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sections to check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sections-in-pieces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sections in pieces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sections-out-of-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sections out of line
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#snapping-the-outlines-to-the-tissue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapping the outlines to the tissue
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correcting-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correcting them
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming regions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#left-and-right-and-sections-face-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Left and right, and sections face down
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measuring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measuring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pictures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pictures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#more" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="index.html" class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="atlas.html" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Brain atlas
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="brain-atlas-registration">Brain atlas registration<a class="headerlink" href="#brain-atlas-registration" title="Permanent link">&para;</a></h1>
+<p>The <strong>DEPTH</strong> menu measures scans of brain sections by brain region, and puts
+the brain back together in 3D. DEPTH stands for <em>Damage-robust Estimation of Placement in Three-dimensional Histology</em>. It finds the sections on each slide, places each one in a 3D atlas,
+lets you correct every placement by hand, writes region areas, intensities and cell counts per
+section, region and hemisphere (and for the whole series), and rebuilds the brain from its sections
+in the atlas's space, to explore in coronal, sagittal and horizontal views and in 3D.</p>
+<p><img alt="The atlas window: the slides of the series, one slide with its numbered sections, one section with the atlas's region outlines over it and a region picked out, and its place in the atlas" class="screenshot" src="shots/atlas.png" /></p>
+<h2 id="opening">Opening<a class="headerlink" href="#opening" title="Permanent link">&para;</a></h2>
+<p><em>DEPTH → Register scans or images…</em> asks for the slides, several at once: <em>Add a folder…</em>
+lists every scanned area under a folder (a whole scan's areas in the order they were scanned, or scans
+of several days), and <em>Add images…</em> takes image files - a slide scanned elsewhere, or sections
+photographed - each made a slide of its own (give its pixel size if the file does not say). Untick
+what you do not want and put the rest in the order the sections were cut; folders and files can also
+be dropped on the list. Everything you do is saved beside the images, in <code>atlas_registration.json</code>,
+as you go: open the slides again and you carry on where you left off.</p>
+<h2 id="the-window">The window<a class="headerlink" href="#the-window" title="Permanent link">&para;</a></h2>
+<p>On the left, the slides and the sections of the one chosen; in the middle, the section
+with the atlas over it; on the right, the work in three steps, each with its main button: <em>1 Place the
+sections</em>, <em>2 Check each section</em>, <em>3 Results</em>. What is set once or rarely is folded away under
+<em>Options</em>, <em>Adjust by hand</em>, <em>3D options</em> and <em>Measurement options</em>. Above the section: the channel
+shown, the atlas as <em>Outlines</em>, <em>Regions</em> or <em>Off</em>, its <em>Opacity</em>, the outlines' color (the colored
+button: on screen and in exported images), <em>Names</em>, the pixel size drawn and <em>Landmarks</em>.</p>
+<h2 id="straight-after-a-scan">Straight after a scan<a class="headerlink" href="#straight-after-a-scan" title="Permanent link">&para;</a></h2>
+<p>With <strong>Then register the brain sections to an atlas</strong> ticked (under the
+saving options), this happens without any clicks:</p>
+<ul>
+<li><strong>During the scan:</strong> each slide is prepared as soon as its stitched images are written, while the
+  stage scans the next one. Its sections are found, read by DEPTH, and their images kept in
+  <code>atlas_cache\</code> beside the slide, by a separate process in the background.</li>
+<li><strong>When the scan ends:</strong> the atlas window opens on all the scanned slides as one series, in the
+  order they were scanned, places them, snaps their outlines to the tissue and rebuilds the brain in
+  3D. One progress window stays
+  on screen throughout, over each window as it opens, and names each step as it runs: reading the
+  sections with DEPTH, lining them up as a series, fitting their pieces, the face-down check, the
+  snap and the 3D rebuild. It closes when the brain is shown.</li>
+</ul>
+<p>The results are the same as with <em>Place all sections</em>. The kept readings only save the time: a slide
+whose files change is simply read again.</p>
+<p><strong>For a scan already made</strong>, <em>DEPTH → Register the last scan (automatic)</em> does the same in one click:
+all the scan's areas open as one series, are placed automatically, and the brain is rebuilt in 3D.
+It takes this session's last scan, or asks for a scan's folder. Without the scan-time preparation,
+DEPTH reads every section then, which takes a little longer. <em>Register scans or images…</em>
+also accepts a whole scan's folder, and opens its areas as a series without placing them.</p>
+<h2 id="a-series-of-slides">A series of slides<a class="headerlink" href="#a-series-of-slides" title="Permanent link">&para;</a></h2>
+<p>Sections of one brain usually fill several slides: <em>Add slides…</em> adds more
+(folders or images, as when opening) and numbers their sections on from the last slide's - with
+12 sections on each, slide 2 holds sections 13-24. <em>Up</em> and <em>Down</em> put the slides in the order they
+were cut, and <em>Remove</em> leaves one out (its images and its own registration are kept). The series is
+saved in <code>atlas_series.json</code>, beside the images of the slide it was started from: opening that slide
+opens the whole series, and opening another of its slides asks whether to. Everything below - placing,
+<em>Previous</em> and <em>Next</em>, measuring, 3D - works on the whole series.</p>
+<h2 id="the-atlas">The atlas<a class="headerlink" href="#the-atlas" title="Permanent link">&para;</a></h2>
+<p>The default is the Kim lab's unified mouse brain atlas (Chon et al., <em>Nat. Commun.</em>
+2019) in its second version: 20 µm, with corrected labels, made isotropic. It is the Franklin-Paxinos
+labels brought into the Allen CCFv3 space, so its regions carry Paxinos's names (A29a, MPtA, 7N...);
+for Allen's names choose the Allen CCFv3 atlas. The Kim labels begin about 1 mm into the olfactory bulb
+(875-980 µm), so FathomScan takes the bulb's front from the Allen CCFv3: the same regions everywhere
+else, and outlines on the bulb tips that begin a whole-brain series. The Kim atlas's first version is
+offered so too, at 10 and 25 µm, and the Allen CCFv3 at 10 and 25 µm; all share the CCFv3 space, so
+placements carry over between them. A registration made with the Kim labels alone (the default before
+23 October 2026) opens with the same atlas with the bulb's front. The atlases come from BrainGlobe's atlas
+repository, downloaded the first time one is chosen (a few hundred MB at 20 or 25 µm, about 1.4 GB each at
+10 µm) into <code>~\.brainglobe</code>, where brainglobe-atlasapi finds them too; the ones with the bulb's front are
+then made on your computer from two of them. In making them, a piece of cortex labeled inside other tissue
+takes the label round it: the Kim labels mark two small islands in the lateral hypothalamus (AP 8 mm)
+as Cg2 layer 2/3, which would otherwise count toward Cg2 and draw Cg2 outlines there. Those made
+before 12 November 2026 (version 1.0) are made again the next time the atlas is opened (version 1.1;
+the old folder is kept).</p>
+<p>The atlases are their sources', not FathomScan's, and come under their terms, not its GPL. All of them
+are in the Allen CCFv3 space and the Kim atlas's reference brain is Allen's. Under the Allen Institute's
+Terms of Use, that means free for research and other non-commercial use, with commercial use needing the
+Allen Institute's permission. The Kim atlas's second version is CC BY 4.0. FathomScan builds the atlases
+with the bulb's front on your PC and never distributes them. In published work, cite the atlas used: Chon
+et al., <em>Nat. Commun.</em> 10, 5067 (2019), and for the CCFv3 and the bulb's front Wang et al., <em>Cell</em> 181,
+936–953 (2020), as the Allen Institute's citation policy asks. DEPTH's weights have their own terms
+(below).</p>
+<h2 id="the-sections">The sections<a class="headerlink" href="#the-sections" title="Permanent link">&para;</a></h2>
+<p>Tissue brighter than the glass is found on the slide, torn pieces of one section
+are joined - halves side by side, bulbs under their hemispheres, and a curved flap of cortex or cerebellum
+lying beside the section it came off - and strips along an edge are ignored. Two pieces matched as halves that
+DEPTH reads as each crossing the midline are two whole sections side by side (two medullas look like a pair of
+hemispheres), and are kept apart. The sections are numbered in reading order: rows
+from the top, left to right within a row, from the top left corner to the bottom right. They may lie
+at any angle (see <em>Placing them</em>); <em>Turn left / Turn right</em> turns the slide on screen (the files are
+not changed). In the list, untick a section to leave it out (it keeps its number, so the spacing of the others
+stays right), drag one to another place, or use <em>Reading order</em> and <em>Reverse</em>. <em>Draw one…</em> adds a
+section that was missed, or one that was joined to a neighbor (untick the joined one). To group pieces
+differently, select sections in the list (Ctrl- or Shift-click): <em>Join</em> makes them one section - its two
+largest pieces matched as its halves, the rest set in as they lie - and <em>Split</em> takes a section apart into the
+pieces it was made of. Either discards their placements: place them again. <em>Find again</em> finds this
+slide's sections afresh; <em>Find sections again…</em> under <em>1 Place the sections</em> does it on every slide of
+the series and then places them (<em>Find and place</em>) - after updating FathomScan, to have a series
+registered before found with the new code. Both discard placements, landmarks, Joins and Splits.</p>
+<h2 id="the-plane-they-were-cut-in">The plane they were cut in<a class="headerlink" href="#the-plane-they-were-cut-in" title="Permanent link">&para;</a></h2>
+<p><em>Sections cut</em> is coronal by default; sagittal and horizontal series
+are taken too. For each, the section's axes and tilts are the plane's own, and the slider <em>Along the
+series</em> moves it along the axis the series runs along (anterior-posterior, left-right, or
+dorsal-ventral). Changing the plane keeps every placement where it is, described in the new plane's
+terms.</p>
+<h2 id="placing-them">Placing them<a class="headerlink" href="#placing-them" title="Permanent link">&para;</a></h2>
+<p><em>Place all sections</em> places every ticked section of every slide, then finds the ones
+mounted face down and snaps the outlines to the tissue (each can be turned off under <em>Options</em>):</p>
+<ul>
+<li>coronal series, with DEPTH: a network that reads, for every part of a section, where in the atlas it
+  lies, and fits the section's place, cutting angle, rotation and size from that. A section may lie at
+  any angle, in pieces, torn or with parts missing; pieces that touch are cut apart where the network
+  reads two places. Each placement is then nudged so the atlas outline matches the tissue's edge. It
+  runs on the computer's processor; its networks come with DEPTH. The series can be kept <em>in
+  section order</em> (one cutting angle for the series, positions on a smooth curve through the section
+  numbers; two hemispheres numbered apart are taken as one section, and a lost section as a gap),
+  <em>in order, evenly spaced</em> (give the distance between
+  consecutive section numbers), or each section placed <em>on its own</em>. Set <em>Numbers run</em> if you know
+  which way: a few misread sections then cannot turn the series round.</li>
+<li>otherwise - for sagittal and horizontal series, or before DEPTH's network is downloaded - by
+  searching the atlas's planes for each section: positions along the series, but no tilt or rotation.
+  Check every section; sagittal ones are searched in one hemisphere (the two are mirror images, so no
+  image can tell them apart).</li>
+</ul>
+<h2 id="sections-to-check">Sections to check<a class="headerlink" href="#sections-to-check" title="Permanent link">&para;</a></h2>
+<p>With the series kept in order, DEPTH also reads each section on its own. A
+section whose own reading lies more than 0.5 mm from the series line is named in the short message
+after placing (with those turned over, and any whose face could not be told). It
+may have been mounted out of order, be a piece that came off another section, or be misread. It stays
+on the line, unless the line contradicts its anatomy (an olfactory bulb that the line puts where the
+atlas has little bulb); then it stays where it reads. Either way, on that section <em>DEPTH's other
+reading</em> switches between the two placements, and back.</p>
+<h2 id="sections-in-pieces">Sections in pieces<a class="headerlink" href="#sections-in-pieces" title="Permanent link">&para;</a></h2>
+<p>DEPTH also reads each piece of a section on its own: a hemisphere or bulb that
+came off, turned, face down, or pushed against another, and halves of a section torn apart. Where a
+piece reads more than 0.2 mm from where the section's largest piece puts it, every piece is placed by
+its own reading: FathomScan sets each one into the section's frame where DEPTH read it (turned, moved,
+mirrored if face down against the largest), cutting touching pieces apart first, so the frame shows the
+section put back together as it lay in the brain. Such sections are noted "pieces set as DEPTH read
+them" (and "touching pieces cut apart") in the list. A section whose pieces read apart but cannot be
+set apart is placed by its largest piece ("placed by its largest piece"); check its other pieces by eye.</p>
+<h2 id="sections-out-of-line">Sections out of line<a class="headerlink" href="#sections-out-of-line" title="Permanent link">&para;</a></h2>
+<p>A series is mounted alike and cut from one brain, so a section that reads turned
+more than 90° from the sections either side of it, or a whole one set more than 1 mm off the midline they
+share, was misread - most often a bulb section, two bulbs side by side reading alike either way up. Such a
+section is set from its neighbors' poses instead ("out of line with the series"), unless its own reading
+fits the atlas clearly better - by a wider margin for one turned, as two bulbs fit almost alike upside down.
+How far off the midline a section lies is judged by its body, not its box: a flap swung out to one side moves
+the box. A section that fits the atlas far worse than its neighbors do is tried from their poses too, and
+takes one only where it fits better. Every section is kept inside the atlas along the series: none is set in front
+of the plane where the atlas's brain is large enough to hold it ("moved inside the atlas's brain").</p>
+<p>DEPTH's network is Built with DINOv3: its encoder started from Meta's DINOv3 ConvNeXt-Tiny. Its weights are
+under the DINOv3 License (<code>DINOv3_LICENSE.md</code>, downloaded with them), not FathomScan's GPL, which is
+why they are a separate download. The network was trained in part on Allen Institute sections (in situ
+hybridization and connectivity), and its atlas masks are derived from the CCFv3, so the Allen Institute's
+terms apply to them as to the atlases.</p>
+<p>DEPTH stands each section upright itself. For the search, sections may lie at any angle on the slide too:
+with <em>Find how each section lies (any angle)</em> ticked, each one is stood upright first. A coronal or horizontal section's mirror axis gives its angle to
+about a degree. Each section is then registered onto its neighbors in the series, the way imaging
+sessions are registered: the images' local contrast, then a turn and a shift fitted from each
+quarter turn. That settles how each one stands relative to the others, and the atlas only has to
+say which way up the series stands as a whole. A sagittal section's face is found the same way. One
+channel is enough. Untick it if every section is already upright, dorsal side up.</p>
+<h2 id="snapping-the-outlines-to-the-tissue">Snapping the outlines to the tissue<a class="headerlink" href="#snapping-the-outlines-to-the-tissue" title="Permanent link">&para;</a></h2>
+<p>A section shrinks or swells a little when it is cut and
+mounted, so even a well-placed atlas sits a little off its edge. <em>Snap to tissue</em> (this section) and
+<em>Snap all sections</em> bend the atlas's outline onto the tissue's edge, its inside following; <em>Place all
+sections</em> does it for every section as it places them. Each point of the outline moves to a clean edge
+(tissue on one side, glass on the other): outward up to 0.6 mm, inward up to 0.2 mm - or up to 0.5 mm
+where the outline lies that far out all along a stretch, as over a shrunk brain's surface, not at one
+point, as at a tear. A point moving unlike its neighbors is dropped, the outline at the scan's edge is
+left alone, and nothing is bent so far that part of the brain is stretched or squeezed more than
+twofold. Where the hemispheres lie apart on the slide, each side is bent by itself and the gap between
+them stays empty. A piece torn partly off the rest and bent where it lies (a cortex torn from the
+midline and from below) is found by its cracks and fitted by itself, the tissue left as it lies; the
+cracks stay empty. So is a flap lying apart from the rest in the section's box, or held on by a strand; one
+without clean edges of its own to snap to is set by its turn and shift alone where that clearly matches the
+image better than leaving it off the brain. A flap joined beside a section as a piece of its own is fitted the
+same way, and the glass between a flap and the rest, with any sliver of the atlas the flap was moved off and does not
+fill, is left empty. A crack closed at both ends a little under the surface, the cortex beyond it still joined above
+and below, is taken as such a tear too. A section is snapped only where it then fits its tissue better; the rest are left
+as placed and listed. The snap is landmarks like any others (<em>Adjust by hand</em>): move or remove them,
+or snap again.</p>
+<h2 id="correcting-them">Correcting them<a class="headerlink" href="#correcting-them" title="Permanent link">&para;</a></h2>
+<p>Every number under <em>Adjust by hand</em> can be typed or stepped:</p>
+<ul>
+<li>the position: anterior-posterior, dorsal-ventral and left-right (and <em>Along the series</em>);</li>
+<li>the two tilts of the cutting plane and the rotation;</li>
+<li>the width and height, for shrinkage - along the section's own left-right and dorsal-ventral axes,
+  whichever way it lies on the slide.</li>
+</ul>
+<p><em>Tilts and size to every section</em> copies them across the series, which shares one cutting angle.
+Then, with <em>Landmarks</em> on (L), drag from a feature of the atlas to where it lies in the tissue: the
+atlas bends there and stays put at the section's border. Drag a landmark (a red dot) to move it, and
+right-click it to remove it; a landmark where the atlas already fits holds it still while you correct
+beside it. <em>Previous</em> and <em>Next</em> (Page Up / Page Down) step through the sections, from one slide to
+the next. <em>Atlas: Regions</em> fills the regions in the atlas's colors. Zoomed in, the part on screen is
+drawn at full resolution, with the outlines worked out for every pixel and, with <em>show</em> ticked beside
+<em>Cells in</em>, each cell found ringed.</p>
+<h2 id="naming-regions">Naming regions<a class="headerlink" href="#naming-regions" title="Permanent link">&para;</a></h2>
+<p>Hovering names the region under the pointer, its side and its atlas coordinates.
+A click picks the region out - outlined in white and named, with its area in this section - and a
+click on it again, or outside the brain, lets it go. <em>Names</em> writes each region's acronym over it,
+where the region is big enough on screen; zoom in for the smaller ones, and hover over a name for the
+full one.</p>
+<h2 id="left-and-right-and-sections-face-down">Left and right, and sections face down<a class="headerlink" href="#left-and-right-and-sections-face-down" title="Permanent link">&para;</a></h2>
+<p>Which side is called left is a convention. A coronal
+section is taken to be seen from its anterior face, with its right on screen the animal's left. A
+sagittal one is seen from the animal's left, the front of the brain on the left; a horizontal one
+from below, the front at the top.</p>
+<p>A coronal or horizontal section mounted face down looks almost the same, because the brain is nearly
+symmetric. DEPTH and the atlas outlines fit it as well as ever, but with its hemispheres swapped.
+Its neighbors can tell. With <em>Find sections mounted face down</em> ticked, each placed section is
+registered onto the sections up to three places along the series, and their left-right differences
+are compared. A section whose differences are the mirror image of its neighbors' is turned over.
+Real tissue always has some left-right differences: the cut a little tilted, hemispheres not quite
+alike, an injection or a mark. A section is turned over only when its neighbors say so well beyond
+chance. The rest are left as they are and named, so you can check them by eye.
+<em>Faces judged in</em> compares the sections in all channels, or in the one that shows something
+one-sided best. <em>Check faces</em> does the same for sections already placed, and offers to turn the odd
+ones over.</p>
+<p>What the images cannot tell is which way round the whole series is: if every section were face down,
+they would all agree. So the sections are made to agree with each other, the way most of them already
+were. If you know which side an injection or a mark is on, check it. If it is on the wrong side,
+<em>Swap left and right</em> turns every section over at once. <em>Mounted face down</em> turns one section over by
+hand: the atlas fits it as before, with its sides swapped.</p>
+<h2 id="measuring">Measuring<a class="headerlink" href="#measuring" title="Permanent link">&para;</a></h2>
+<p>Choose what to measure:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Region areas</em></td>
+<td>mm² of each region in each section</td>
+</tr>
+<tr>
+<td><em>Intensity</em></td>
+<td>the mean, median, sum or 95th percentile of any of the channels, over every full-resolution pixel of the region; <em>labeled %</em>: the share of the region's tissue labeled in the channel - the channel over a cell body (12 µm) at each pixel, over the section's dimmest tissue, past a threshold taken, in this order, from the cells' signals in that channel where they part in two (with <em>Cells in</em> and the channel under <em>Positive in</em>: labeled area and positive cells on the same threshold), from the pixels' own two humps, or from the <em>Positive in</em> threshold (<code>&lt;channel&gt;_labelled_from</code>: cells, pixels or manual). For a reporter in many cells (mRuby in Camk2a cells) this is the reliable measure at 4x, where single cells cannot be told apart. It counts labeled neuropil and fiber tracts too - a reporter that fills the cell fills its axons and dendrites - so a region can be mostly labeled with few labeled cell bodies</td>
+</tr>
+<tr>
+<td><em>Cells in</em></td>
+<td>the cells of one channel. <em>Nuclei</em> (the default): blobs of a nucleus's size (8 µm, adjustable) standing this many times the tissue's own variation at that size above the rest (4x by default), not within a nucleus of the section's edge. <em>Spots</em>: every local maximum this many times the pixel noise above its surroundings - it also counts the grain of dim or evenly stained tissue. <em>show</em> marks what is counted in the section shown. At 4x the nuclei through a section's depth overlap: the count is a density to compare between regions and animals imaged the same way, not every cell, and it falls steadily as the threshold rises</td>
+</tr>
+<tr>
+<td><em>Positive in</em></td>
+<td>of those cells, the ones positive in other channels - a reporter or marker in a nuclear stain's cells. How it is measured: <em>Cell body</em> (the default) - the marker's mean over a cell body (12 µm) round each cell, the glass's level taken off, in units of the section's dimmest tissue (×1 is unlabeled tissue), for markers that fill the cell (mRuby, tdTomato, GCaMP); on its own, every cell in labeled tissue is positive, an unlabeled one among labeled neighbors too. <em>brighter than surroundings</em> (on by default where the pixels are 1 µm or finer: 10x, 20x) also asks the cell's body (within 5 µm of the nucleus's center) to be at least as bright as the tissue 9-18 µm round it, so that unlabeled cells among labeled ones are negative. It is not offered at 4x: each 4x pixel holds the whole section's depth, other cells' bodies above and below fill the surroundings, and its calls agreed with 20x's on only 63-69 % of the same cells - at 4x, <em>positive</em> means <em>in labeled tissue</em>, and <em>labeled %</em> is the measure to use. Even at 20x a widefield cell body differs from its surroundings by about ±10 %, so calls near 1.0 are uncertain: check them with <em>Review cells...</em>. <em>At nucleus</em> - how far the marker stands above its surroundings within a pixel of the nucleus, in that channel's pixel noise, for a nuclear marker (c-Fos). A cell is positive at this many times that measure. With <em>from the data</em> (the default), each section's threshold in each channel is where its cells' signals part in two - the dip between two humps of the histogram under the channels; where they form one hump, there is no positive group to tell apart: the window says so, the threshold beside is used, and the tables say which (<code>pos_&lt;channel&gt;_separated</code>). Dragging the line in the histogram sets the threshold by hand. Per region: the number, their share of the cells (%) and per mm²; with several channels ticked, also those positive in all of them. With <em>show</em>, positive cells are ringed green, the rest magenta</td>
+</tr>
+</tbody>
+</table>
+<p>and how: the hemispheres separately or together; the finest regions the atlas draws, regions
+merged to a level of its ontology, or every structure with its subregions included; and only pixels
+with tissue (leaving out tears, empty ventricles and bare glass inside the outline) or everything
+inside it. <em>Measure and export…</em> writes, into a folder you choose:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>atlas_regions.csv</code></td>
+<td>a row per section and region (and hemisphere): the slide, the section's number in the series and on its slide, the atlas point under its center (CCFv3 µm from the atlas's front, top and right edges, not from bregma), the region's id, acronym and name, and what was chosen; with cells, also cells per mm², and the positive ones (<code>cells_pos_&lt;channel&gt;</code>, <code>pct_pos_&lt;channel&gt;</code>, <code>pos_&lt;channel&gt;_per_mm2</code>), with <em>labeled %</em>, <code>&lt;channel&gt;_labelled</code> and the threshold it used (<code>&lt;channel&gt;_labelled_threshold</code>, <code>&lt;channel&gt;_labelled_from</code>); with the threshold each channel's calls used in that section (<code>pos_&lt;channel&gt;_threshold</code>) and whether the data set it (<code>pos_&lt;channel&gt;_separated</code>: 1 two groups, 0 one group, so the threshold set by hand)</td>
+</tr>
+<tr>
+<td><code>atlas_regions_totals.csv</code></td>
+<td>each region (and hemisphere) over the whole series: the number of sections it is in, its areas summed, its volume from the spacing between sections (the sum of areas times the spacing), the cells counted (and the positive ones, with their share and density over all), and each channel's mean (weighted by area) and sum</td>
+</tr>
+<tr>
+<td><code>atlas_cells.csv</code></td>
+<td>every cell counted (<em>Cells table</em>): its section, its place on the section and in the atlas (CCFv3 µm), its region and side, and its signal in each <em>Positive in</em> channel, its body against its surroundings there (<code>&lt;channel&gt;_body_vs_surroundings</code>, with <em>brighter than surroundings</em>) and whether it is positive</td>
+</tr>
+<tr>
+<td><code>section_NNN_labels.tif</code></td>
+<td>each section's map of structure ids, 32-bit, 5 µm pixels (<em>Label maps</em>)</td>
+</tr>
+<tr>
+<td><code>section_NNN_overlay.png</code></td>
+<td>each section with the atlas outlines over it, for checking (<em>Overlays</em>)</td>
+</tr>
+<tr>
+<td><code>atlas_registration.json</code></td>
+<td>every section's box, number and placement, the atlas and the measurement settings, with <code>atlas_registration_quicknii.json</code> (the placements for QuickNII and VisuAlign); for a series, one per slide and <code>atlas_series.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>The spacing is <em>Spacing</em>, or, left at 0, the median distance between consecutive placed sections.</p>
+<h2 id="pictures">Pictures<a class="headerlink" href="#pictures" title="Permanent link">&para;</a></h2>
+<p><em>Export images…</em> saves each placed section (or the one shown) with the atlas over it as
+on screen - outlines or regions, at the opacity and in the outlines' color set above the section - at
+1 to 20 µm a pixel, as PNG or TIFF (the pixel size written in), with the section's number and position
+on it if you like - the channels displayed merged in their colors (as shown), or the <em>Show</em> channel alone
+in gray.</p>
+<h2 id="more">More<a class="headerlink" href="#more" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="bleed_through.html">Bleed-through</a>: a fluorophore that shows in a channel not meant for it.</li>
+<li><a href="brain_3d.html">The brain in 3D</a>: the brain rebuilt from its sections.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="examples.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Example images">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Example images
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="bleed_through.html" class="md-footer__link md-footer__link--next" aria-label="Next: Bleed-through">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Bleed-through
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.sections", "navigation.path", "navigation.top", "navigation.tracking", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="assets/javascripts/zoom.js"></script>
+      
+    
+  </body>
+</html>

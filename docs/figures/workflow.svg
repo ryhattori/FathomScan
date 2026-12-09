@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Using FathomScan: the once-per-objective calibrations, then a run: one
+     click, or by hand. Render with tools/make_docs_figures.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540">
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d2a3a"/>
+      <stop offset="1" stop-color="#0b1118"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4a9eff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#4a9eff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="540" rx="20" fill="url(#ground)"/>
+
+  <g font-family="Segoe UI, Inter, system-ui, Helvetica Neue, Arial, sans-serif">
+    <text x="40" y="54" font-size="26" font-weight="700" fill="#e6edf3">Using it: load, choose, click</text>
+    <text x="40" y="80" font-size="15" fill="#8b949e">The calibrations in the top band are measured once and kept until the optics change. A run is one click; every step can also be done by hand.</text>
+
+    <!-- once per objective -->
+    <rect x="40" y="100" width="1120" height="56" rx="12" fill="#101821" stroke="#2b3847" stroke-dasharray="5,4"/>
+    <text x="62" y="126" font-size="14" font-weight="700" fill="#e6edf3">Measured once, kept</text>
+    <text x="62" y="144" font-size="11.5" fill="#8b949e">redo when the optics change</text>
+    <g font-size="13" fill="#e6edf3" text-anchor="middle">
+      <rect x="250" y="112" width="200" height="32" rx="16" fill="#15283f" stroke="#2b4563"/>
+      <text x="350" y="133">Field of view</text>
+      <rect x="470" y="112" width="200" height="32" rx="16" fill="#15283f" stroke="#2b4563"/>
+      <text x="570" y="133">Camera angle</text>
+      <rect x="690" y="112" width="200" height="32" rx="16" fill="#15283f" stroke="#2b4563"/>
+      <text x="790" y="133">Illumination profile</text>
+      <rect x="910" y="112" width="200" height="32" rx="16" fill="#15283f" stroke="#2b4563"/>
+      <text x="1010" y="133">Dark reference</text>
+    </g>
+
+
+    <!-- ===================================================== one click -->
+    <text x="40" y="190" font-size="14" font-weight="700" fill="#e6edf3">One click</text>
+    <text x="112" y="190" font-size="12" fill="#8b949e">with an objective up to 5x</text>
+
+    <!-- 1 load -->
+    <rect x="40" y="204" width="200" height="170" rx="14" fill="#101821" stroke="#2b3847"/>
+    <circle cx="68" cy="232" r="15" fill="#4a9eff"/>
+    <text x="68" y="237" font-size="14" font-weight="700" fill="#0b1118" text-anchor="middle">1</text>
+    <text x="92" y="238" font-size="16" font-weight="700" fill="#e6edf3">Load</text>
+    <text x="140" y="336" font-size="12" fill="#8b949e" text-anchor="middle">Put the slides in the holder;</text>
+    <text x="140" y="353" font-size="12" fill="#8b949e" text-anchor="middle">stage and camera connect</text>
+    <rect x="92" y="262" width="96" height="44" rx="4" fill="#4a9eff" fill-opacity="0.08" stroke="#4b5f75"/>
+    <g fill="#eef2f6" fill-opacity="0.10" stroke="#8b949e" stroke-width="1.2">
+      <rect x="99" y="268" width="24" height="32" rx="2"/>
+      <rect x="128" y="268" width="24" height="32" rx="2"/>
+      <rect x="157" y="268" width="24" height="32" rx="2"/>
+    </g>
+    <g fill="#22d3ee" fill-opacity="0.7">
+      <ellipse cx="111" cy="278" rx="6" ry="4"/><ellipse cx="111" cy="290" rx="6" ry="4"/>
+      <ellipse cx="140" cy="278" rx="6" ry="4"/><ellipse cx="140" cy="290" rx="6" ry="4"/>
+      <ellipse cx="169" cy="278" rx="6" ry="4"/><ellipse cx="169" cy="290" rx="6" ry="4"/>
+    </g>
+    <polygon points="262,290 250,283 250,297" fill="#4a9eff"/>
+
+    <!-- 2 choose -->
+    <rect x="270" y="204" width="200" height="170" rx="14" fill="#101821" stroke="#2b3847"/>
+    <circle cx="298" cy="232" r="15" fill="#4a9eff"/>
+    <text x="298" y="237" font-size="14" font-weight="700" fill="#0b1118" text-anchor="middle">2</text>
+    <text x="322" y="238" font-size="16" font-weight="700" fill="#e6edf3">Choose</text>
+    <text x="370" y="336" font-size="12" fill="#8b949e" text-anchor="middle">Tick the channels; set each</text>
+    <text x="370" y="353" font-size="12" fill="#8b949e" text-anchor="middle">one's power, exposure, gain</text>
+    <g stroke-width="3" stroke-linecap="round">
+      <line x1="332" y1="264" x2="408" y2="264" stroke="#22d3ee" stroke-opacity="0.45"/>
+      <line x1="332" y1="284" x2="408" y2="284" stroke="#4ade80" stroke-opacity="0.45"/>
+      <line x1="332" y1="304" x2="408" y2="304" stroke="#f87171" stroke-opacity="0.45"/>
+    </g>
+    <circle cx="360" cy="264" r="6" fill="#22d3ee"/>
+    <circle cx="386" cy="284" r="6" fill="#4ade80"/>
+    <circle cx="398" cy="304" r="6" fill="#f87171"/>
+    <polygon points="492,290 480,283 480,297" fill="#4a9eff"/>
+
+    <!-- 3 click -->
+    <rect x="500" y="204" width="200" height="170" rx="14" fill="#101821" stroke="#2b3847"/>
+    <circle cx="528" cy="232" r="15" fill="#4a9eff"/>
+    <text x="528" y="237" font-size="14" font-weight="700" fill="#0b1118" text-anchor="middle">3</text>
+    <text x="552" y="238" font-size="16" font-weight="700" fill="#e6edf3">Click once</text>
+    <text x="600" y="336" font-size="12" fill="#8b949e" text-anchor="middle">With its two options ticked,</text>
+    <text x="600" y="353" font-size="12" fill="#8b949e" text-anchor="middle">nothing more is asked</text>
+    <rect x="516" y="268" width="168" height="34" rx="8" fill="#4a9eff"/>
+    <text x="600" y="290" font-size="12" font-weight="700" fill="#0b1118" text-anchor="middle">Find, scan and register</text>
+    <polygon points="722,290 710,283 710,297" fill="#4a9eff"/>
+
+    <!-- what then happens by itself -->
+    <rect x="730" y="204" width="430" height="170" rx="14" fill="#10203a" stroke="#4a9eff" stroke-opacity="0.75"/>
+    <text x="752" y="238" font-size="16" font-weight="700" fill="#e6edf3">FathomScan does the rest</text>
+    <!-- finds the tissue -->
+    <rect x="760" y="262" width="80" height="44" rx="3" fill="#4a9eff" fill-opacity="0.10" stroke="#fbbf24" stroke-dasharray="4,3"/>
+    <g fill="#4ade80" fill-opacity="0.22" stroke="#4ade80" stroke-width="1.4">
+      <ellipse cx="780" cy="284" rx="9" ry="8"/>
+      <ellipse cx="801" cy="284" rx="9" ry="8"/>
+      <ellipse cx="821" cy="284" rx="8" ry="7"/>
+    </g>
+    <text x="800" y="336" font-size="12" fill="#e6edf3" text-anchor="middle">Finds the tissue</text>
+    <text x="800" y="353" font-size="11.5" fill="#8b949e" text-anchor="middle">and sets the areas</text>
+    <polygon points="872,284 862,278 862,290" fill="#7dc0ff"/>
+    <!-- scans and stitches -->
+    <circle cx="945" cy="284" r="40" fill="url(#glow)"/>
+    <g fill="#4a9eff" fill-opacity="0.35" stroke="#4a9eff" stroke-opacity="0.8">
+      <rect x="909" y="260" width="22" height="15" rx="2"/>
+      <rect x="934" y="260" width="22" height="15" rx="2"/>
+      <rect x="959" y="260" width="22" height="15" rx="2"/>
+      <rect x="959" y="277" width="22" height="15" rx="2"/>
+    </g>
+    <rect x="934" y="277" width="22" height="15" rx="2" fill="#7dc0ff" fill-opacity="0.8" stroke="#7dc0ff"/>
+    <g fill="none" stroke="#8b949e" stroke-opacity="0.6" stroke-dasharray="3,3">
+      <rect x="909" y="277" width="22" height="15" rx="2"/>
+      <rect x="909" y="294" width="22" height="15" rx="2"/>
+      <rect x="934" y="294" width="22" height="15" rx="2"/>
+      <rect x="959" y="294" width="22" height="15" rx="2"/>
+    </g>
+    <text x="945" y="336" font-size="12" fill="#e6edf3" text-anchor="middle">Scans and stitches</text>
+    <text x="945" y="353" font-size="11.5" fill="#8b949e" text-anchor="middle">focus found on the image</text>
+    <polygon points="1022,284 1012,278 1012,290" fill="#7dc0ff"/>
+    <!-- registers -->
+    <path d="M1090,258 C1058,254 1040,270 1040,288 C1040,304 1056,312 1076,310 C1084,310 1086,306 1090,306 C1094,306 1096,310 1104,310 C1124,312 1140,304 1140,288 C1140,270 1122,254 1090,258 Z" fill="#22d3ee" fill-opacity="0.14" stroke="#7dc0ff" stroke-width="1.8"/>
+    <g fill="none" stroke="#7dc0ff" stroke-opacity="0.75" stroke-width="1.2">
+      <path d="M1054,278 C1070,266 1110,266 1126,278"/>
+      <path d="M1060,296 C1074,286 1106,286 1120,296"/>
+      <line x1="1090" y1="258" x2="1090" y2="306"/>
+    </g>
+    <text x="1090" y="336" font-size="12" fill="#e6edf3" text-anchor="middle">Registers the sections</text>
+    <text x="1090" y="353" font-size="11.5" fill="#8b949e" text-anchor="middle">to the atlas, with DEPTH</text>
+
+    <!-- ===================================================== by hand -->
+    <text x="40" y="412" font-size="14" font-weight="700" fill="#e6edf3">Or by hand</text>
+    <text x="124" y="412" font-size="12" fill="#8b949e">with any objective; each step is checked before the next</text>
+
+    <rect x="40" y="426" width="1120" height="84" rx="14" fill="#101821" stroke="#2b3847"/>
+    <g font-size="14" font-weight="700" fill="#e6edf3">
+      <text x="64" y="460">Look</text>
+      <text x="344" y="460">Set the area</text>
+      <text x="624" y="460">Scan</text>
+      <text x="904" y="460">Register</text>
+    </g>
+    <g font-size="12" fill="#8b949e">
+      <text x="64" y="482">Start live, light a lamp, focus</text>
+      <text x="344" y="482">Check the areas Find the tissue</text>
+      <text x="344" y="498">proposes, or mark two corners</text>
+      <text x="624" y="482">Start scan and watch the</text>
+      <text x="624" y="498">mosaic build as it goes</text>
+      <text x="904" y="482">Open the stitched slides in the</text>
+      <text x="904" y="498">atlas window when you choose</text>
+    </g>
+    <polygon points="322,468 310,461 310,475" fill="#4b5f75"/>
+    <polygon points="602,468 590,461 590,475" fill="#4b5f75"/>
+    <polygon points="882,468 870,461 870,475" fill="#4b5f75"/>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="539" rx="19.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+</svg>

@@ -1,0 +1,28 @@
+# FathomScan environment.
+#
+#   conda env create -f environment.yml     (run from the repository root)
+#   conda activate fathomscan
+#
+# Python 3.10 is not a preference. The Spinnaker Python wheel is built for
+# cp310, and it is the one dependency that cannot be installed from here -
+# see the README for the two vendor installs.
+#
+# conda-forge with nodefaults, so the solver never takes packages from
+# Anaconda's default channels. A fresh Miniconda can still stop on their Terms
+# of Service before solving (its own settings list them), so the README uses
+#   conda create -n fathomscan --override-channels -c conda-forge python=3.10 pip
+#   pip install -e .
+# which builds the same environment without that question.
+name: fathomscan
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      # The package's own dependencies come from pyproject.toml, so the list
+      # lives in exactly one place and cannot drift from what the code needs.
+      # Editable, because the usual reason to build this environment is to
+      # work on it.
+      - -e .

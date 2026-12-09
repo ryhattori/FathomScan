@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FathomScan application mark: "Lit Field".
+
+     Nine fields in a lattice and one of them exposed - the program's job in
+     one shape. Drawn on its own badge rather than as transparent artwork,
+     because a dark-navy mark with no ground disappears into the Windows dark
+     taskbar. The accent is the application's own (widgets.py ACCENT).
+
+     Deliberately coarse: at 16 px each tile is about three pixels across, so
+     nothing here is finer than it can afford to be. Regenerate the .ico with
+     tools/make_icon.py after any edit. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d2a3a"/>
+      <stop offset="1" stop-color="#0b1118"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dc0ff"/>
+      <stop offset="1" stop-color="#3d86ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4a9eff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#4a9eff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#ground)"/>
+  <circle cx="128" cy="128" r="86" fill="url(#glow)"/>
+
+  <g fill="#33414f">
+    <rect x="24" y="24" width="56" height="56" rx="12"/>
+    <rect x="100" y="24" width="56" height="56" rx="12"/>
+    <rect x="176" y="24" width="56" height="56" rx="12"/>
+    <rect x="24" y="100" width="56" height="56" rx="12"/>
+    <rect x="176" y="100" width="56" height="56" rx="12"/>
+    <rect x="24" y="176" width="56" height="56" rx="12"/>
+    <rect x="100" y="176" width="56" height="56" rx="12"/>
+    <rect x="176" y="176" width="56" height="56" rx="12"/>
+  </g>
+
+  <rect x="100" y="100" width="56" height="56" rx="12" fill="url(#beam)"/>
+
+  <rect x="8.5" y="8.5" width="239" height="239" rx="55.5" fill="none"
+        stroke="#ffffff" stroke-opacity="0.10"/>
+</svg>

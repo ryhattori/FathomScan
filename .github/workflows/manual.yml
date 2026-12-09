@@ -1,0 +1,33 @@
+# The manual online (GitHub Pages): the site the program carries (fathomscan/site, built by
+# tools/docs/build_site.py --release) published as it is, whenever it changes on main.
+name: manual
+
+on:
+  push:
+    branches: [main]
+    paths: ["fathomscan/site/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: fathomscan/site
+      - id: deploy
+        uses: actions/deploy-pages@v4

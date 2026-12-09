@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What happens during a scan: the region as a grid of overlapping fields
+     visited in a snake, and the four steps every field goes through.
+     Render with tools/make_docs_figures.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d2a3a"/>
+      <stop offset="1" stop-color="#0b1118"/>
+    </linearGradient>
+    <radialGradient id="tissue" cx="0.45" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#2f7a64"/>
+      <stop offset="1" stop-color="#173f37"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="560" rx="20" fill="url(#ground)"/>
+
+  <g font-family="Segoe UI, Inter, system-ui, Helvetica Neue, Arial, sans-serif">
+    <text x="40" y="54" font-size="26" font-weight="700" fill="#e6edf3">What happens during a scan</text>
+    <text x="40" y="80" font-size="15" fill="#8b949e">Each area, found by the tissue survey or marked by two corners, is covered field by field. Focus takes only the effort each field needs.</text>
+
+    <!-- ======================================================= the region -->
+    <rect x="40" y="104" width="520" height="428" rx="14" fill="#101821" stroke="#2b3847"/>
+    <text x="62" y="134" font-size="17" font-weight="700" fill="#e6edf3">The area</text>
+    <text x="62" y="154" font-size="13" fill="#8b949e">overlapping fields over the area the survey found, or between two corners</text>
+
+    <!-- the specimen under the grid -->
+    <path d="M 128,300 C 124,226 214,196 300,200 C 392,204 486,236 480,306
+             C 474,378 402,424 300,420 C 204,416 132,372 128,300 Z" fill="url(#tissue)" fill-opacity="0.85"/>
+
+    <!-- fields still to do: dashed outlines -->
+    <g fill="none" stroke="#8b949e" stroke-opacity="0.55" stroke-dasharray="4,4">
+      <rect x="92"  y="250" width="92" height="68" rx="3"/>
+      <rect x="92"  y="310" width="92" height="68" rx="3"/>
+      <rect x="173" y="310" width="92" height="68" rx="3"/>
+      <rect x="254" y="310" width="92" height="68" rx="3"/>
+      <rect x="335" y="310" width="92" height="68" rx="3"/>
+      <rect x="416" y="310" width="92" height="68" rx="3"/>
+      <rect x="92"  y="370" width="92" height="68" rx="3"/>
+      <rect x="173" y="370" width="92" height="68" rx="3"/>
+      <rect x="254" y="370" width="92" height="68" rx="3"/>
+      <rect x="335" y="370" width="92" height="68" rx="3"/>
+      <rect x="416" y="370" width="92" height="68" rx="3"/>
+    </g>
+    <!-- fields already imaged: translucent, so the overlaps show darker -->
+    <g fill="#4a9eff" fill-opacity="0.17" stroke="#4a9eff" stroke-opacity="0.6">
+      <rect x="92"  y="190" width="92" height="68" rx="3"/>
+      <rect x="173" y="190" width="92" height="68" rx="3"/>
+      <rect x="254" y="190" width="92" height="68" rx="3"/>
+      <rect x="335" y="190" width="92" height="68" rx="3"/>
+      <rect x="416" y="190" width="92" height="68" rx="3"/>
+      <rect x="416" y="250" width="92" height="68" rx="3"/>
+      <rect x="335" y="250" width="92" height="68" rx="3"/>
+      <rect x="254" y="250" width="92" height="68" rx="3"/>
+    </g>
+    <!-- the field being imaged now -->
+    <rect x="173" y="250" width="92" height="68" rx="3" fill="#7dc0ff" fill-opacity="0.35" stroke="#7dc0ff" stroke-width="2.5"/>
+
+    <!-- the snake: travelled solid, still to go dashed -->
+    <polyline points="138,224 462,224 462,284 219,284" fill="none" stroke="#e6edf3" stroke-opacity="0.85" stroke-width="2"/>
+    <polyline points="219,284 138,284 138,344 462,344 462,404 138,404" fill="none" stroke="#e6edf3" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="3,5"/>
+    <polygon points="306,224 296,219 296,229" fill="#e6edf3" fill-opacity="0.85"/>
+    <polygon points="336,284 346,279 346,289" fill="#e6edf3" fill-opacity="0.85"/>
+    <polygon points="306,344 296,339 296,349" fill="#e6edf3" fill-opacity="0.45"/>
+    <polygon points="296,404 306,399 306,409" fill="#e6edf3" fill-opacity="0.45"/>
+
+    <!-- corners -->
+    <circle cx="138" cy="224" r="11" fill="#fbbf24"/>
+    <text x="138" y="229" font-size="13" font-weight="700" fill="#0b1118" text-anchor="middle">A</text>
+    <circle cx="462" cy="404" r="11" fill="#fbbf24"/>
+    <text x="462" y="409" font-size="13" font-weight="700" fill="#0b1118" text-anchor="middle">B</text>
+
+    <!-- legend -->
+    <rect x="72" y="462" width="22" height="16" rx="2" fill="#4a9eff" fill-opacity="0.17" stroke="#4a9eff" stroke-opacity="0.6"/>
+    <text x="102" y="475" font-size="12.5" fill="#e6edf3">imaged</text>
+    <rect x="170" y="462" width="22" height="16" rx="2" fill="#7dc0ff" fill-opacity="0.35" stroke="#7dc0ff" stroke-width="2"/>
+    <text x="200" y="475" font-size="12.5" fill="#e6edf3">now</text>
+    <rect x="252" y="462" width="22" height="16" rx="2" fill="none" stroke="#8b949e" stroke-opacity="0.7" stroke-dasharray="3,3"/>
+    <text x="282" y="475" font-size="12.5" fill="#e6edf3">to do</text>
+    <circle cx="352" cy="470" r="8" fill="#fbbf24"/>
+    <text x="366" y="475" font-size="12.5" fill="#e6edf3">the area's corners</text>
+    <text x="72" y="506" font-size="12" fill="#8b949e">Neighbors overlap (5 % by default), so their seams can be registered and blended.</text>
+
+    <!-- ====================================================== every field -->
+    <rect x="590" y="104" width="570" height="428" rx="14" fill="#101821" stroke="#2b3847"/>
+    <text x="612" y="134" font-size="17" font-weight="700" fill="#e6edf3">Every field, four steps</text>
+    <text x="612" y="154" font-size="13" fill="#8b949e">repeated until the area is covered</text>
+
+    <rect x="612" y="172" width="470" height="78" rx="10" fill="#15283f" stroke="#2b4563"/>
+    <circle cx="644" cy="211" r="16" fill="#4a9eff"/>
+    <text x="644" y="216" font-size="14" font-weight="700" fill="#0b1118" text-anchor="middle">1</text>
+    <text x="674" y="202" font-size="15" font-weight="700" fill="#e6edf3">Move</text>
+    <text x="674" y="222" font-size="12.5" fill="#8b949e">The stage steps to the next field, snaking row by row,</text>
+    <text x="674" y="239" font-size="12.5" fill="#8b949e">so it never travels back across the slide empty.</text>
+
+    <rect x="612" y="258" width="470" height="78" rx="10" fill="#15283f" stroke="#2b4563"/>
+    <circle cx="644" cy="297" r="16" fill="#4a9eff"/>
+    <text x="644" y="302" font-size="14" font-weight="700" fill="#0b1118" text-anchor="middle">2</text>
+    <text x="674" y="288" font-size="15" font-weight="700" fill="#e6edf3">Focus</text>
+    <text x="674" y="308" font-size="12.5" fill="#8b949e">Predicted from the fields already done and checked on the image:</text>
+    <rect x="674" y="316" width="118" height="16" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b"/>
+    <text x="733" y="328" font-size="11" fill="#e6edf3" text-anchor="middle">learn: full sweep</text>
+    <rect x="800" y="316" width="126" height="16" rx="8" fill="#4a9eff" fill-opacity="0.18" stroke="#4a9eff"/>
+    <text x="863" y="328" font-size="11" fill="#e6edf3" text-anchor="middle">verify: short sweep</text>
+    <rect x="934" y="316" width="112" height="16" rx="8" fill="#4ade80" fill-opacity="0.18" stroke="#4ade80"/>
+    <text x="990" y="328" font-size="11" fill="#e6edf3" text-anchor="middle">trust: no sweep</text>
+
+    <rect x="612" y="344" width="470" height="78" rx="10" fill="#15283f" stroke="#2b4563"/>
+    <circle cx="644" cy="383" r="16" fill="#4a9eff"/>
+    <text x="644" y="388" font-size="14" font-weight="700" fill="#0b1118" text-anchor="middle">3</text>
+    <text x="674" y="374" font-size="15" font-weight="700" fill="#e6edf3">Image</text>
+    <text x="674" y="394" font-size="12.5" fill="#8b949e">Each wavelength in turn: filter, LED pulse, exposure.</text>
+    <rect x="674" y="402" width="62" height="16" rx="8" fill="#22d3ee" fill-opacity="0.18" stroke="#22d3ee"/>
+    <text x="705" y="414" font-size="11" fill="#e6edf3" text-anchor="middle">385 nm</text>
+    <rect x="744" y="402" width="62" height="16" rx="8" fill="#4ade80" fill-opacity="0.18" stroke="#4ade80"/>
+    <text x="775" y="414" font-size="11" fill="#e6edf3" text-anchor="middle">473 nm</text>
+    <rect x="814" y="402" width="62" height="16" rx="8" fill="#f87171" fill-opacity="0.18" stroke="#f87171"/>
+    <text x="845" y="414" font-size="11" fill="#e6edf3" text-anchor="middle">568 nm</text>
+
+    <rect x="612" y="430" width="470" height="78" rx="10" fill="#15283f" stroke="#2b4563"/>
+    <circle cx="644" cy="469" r="16" fill="#4a9eff"/>
+    <text x="644" y="474" font-size="14" font-weight="700" fill="#0b1118" text-anchor="middle">4</text>
+    <text x="674" y="460" font-size="15" font-weight="700" fill="#e6edf3">Stitch</text>
+    <text x="674" y="480" font-size="12.5" fill="#8b949e">Registered on its seams with its neighbors, placed in the live</text>
+    <text x="674" y="497" font-size="12.5" fill="#8b949e">mosaic and streamed to disk: done seconds after the last field.</text>
+
+    <!-- loop back to step 1 -->
+    <polyline points="1082,469 1122,469 1122,211 1096,211" fill="none" stroke="#7dc0ff" stroke-width="2"/>
+    <polygon points="1086,211 1097,205 1097,217" fill="#7dc0ff"/>
+    <text x="1142" y="340" font-size="12" fill="#8b949e" text-anchor="middle" transform="rotate(-90 1142 340)">next field</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="559" rx="19.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+</svg>
