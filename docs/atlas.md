@@ -260,7 +260,7 @@ Choose what to measure:
 |---|---|
 | *Region areas* | mm² of each region in each section |
 | *Intensity* | the mean, median, sum or 95th percentile of any of the channels, over every full-resolution pixel of the region; *labeled %*: the share of the region's tissue labeled in the channel - the channel over a cell body (12 µm) at each pixel, over the section's dimmest tissue, past a threshold taken, in this order, from the cells' signals in that channel where they part in two (with *Cells in* and the channel under *Positive in*: labeled area and positive cells on the same threshold), from the pixels' own two humps, or from the *Positive in* threshold (`<channel>_labelled_from`: cells, pixels or manual). For a reporter expressed in many cells (a cytoplasmic fluorescent protein, for example) this is the reliable measure at 4x, where single cells cannot be told apart. It counts labeled neuropil and fiber tracts too - a reporter that fills the cell fills its axons and dendrites - so a region can be mostly labeled with few labeled cell bodies |
-| *Cells in* | the cells of one channel. *Nuclei* (the default): blobs of a nucleus's size (8 µm, adjustable) standing this many times the tissue's own variation at that size above the rest (4x by default), not within a nucleus of the section's edge. *Spots*: every local maximum this many times the pixel noise above its surroundings - it also counts the grain of dim or evenly stained tissue. *show* marks what is counted in the section shown. At 4x the nuclei through a section's depth overlap: the count is a density to compare between regions and animals imaged the same way, not every cell, and it falls steadily as the threshold rises |
+| *Cells in* | the cells of one channel. *Nuclei* (the default): blobs of a nucleus's size (8 µm, adjustable) standing this many times the tissue's own variation at that size above the rest (4x by default), not within a nucleus of the section's edge. *Spots*: every local maximum this many times the pixel noise above its surroundings - it also counts the grain of dim or evenly stained tissue. *Cellpose*: single cells found by Cellpose, where it is installed ([below](#cellpose)). *show* marks what is counted in the section shown. At 4x the nuclei through a section's depth overlap: the count is a density to compare between regions and animals imaged the same way, not every cell, and it falls steadily as the threshold rises |
 | *Positive in* | of those cells, the ones positive in other channels - a reporter or marker in a nuclear stain's cells. How it is measured: *Cell body* (the default) - the marker's mean over a cell body (12 µm) round each cell, the glass's level taken off, in units of the section's dimmest tissue (×1 is unlabeled tissue), for markers that fill the cell (mRuby, tdTomato, GCaMP); on its own, every cell in labeled tissue is positive, an unlabeled one among labeled neighbors too. *brighter than surroundings* (on by default where the pixels are 1 µm or finer: 10x, 20x) also asks the cell's body (within 5 µm of the nucleus's center) to be at least as bright as the tissue 9-18 µm round it, so that unlabeled cells among labeled ones are negative. It is not offered at 4x: each 4x pixel holds the whole section's depth, and other cells' bodies above and below fill the surroundings, so the comparison is unreliable - at 4x, *positive* means *in labeled tissue*, and *labeled %* is the measure to use. Even at 20x a widefield cell body differs from its surroundings by about ±10 %, so calls near 1.0 are uncertain: check them with *Review cells...*. *At nucleus* - how far the marker stands above its surroundings within a pixel of the nucleus, in that channel's pixel noise, for a nuclear marker (c-Fos). A cell is positive at this many times that measure. With *from the data* (the default), each section's threshold in each channel is where its cells' signals part in two - the dip between two humps of the histogram under the channels; where they form one hump, there is no positive group to tell apart: the window says so, the threshold beside is used, and the tables say which (`pos_<channel>_separated`). Dragging the line in the histogram sets the threshold by hand. Per region: the number, their share of the cells (%) and per mm²; with several channels ticked, also those positive in all of them. With *show*, positive cells are ringed green, the rest magenta |
 
 and how: the hemispheres separately or together; the finest regions the atlas draws, regions
@@ -273,11 +273,45 @@ inside it. *Measure and export…* writes, into a folder you choose:
 | `atlas_regions.csv` | a row per section and region (and hemisphere): the slide, the section's number in the series and on its slide, the atlas point under its center (CCFv3 µm from the atlas's front, top and right edges, not from bregma), the region's id, acronym and name, and what was chosen; with cells, also cells per mm², and the positive ones (`cells_pos_<channel>`, `pct_pos_<channel>`, `pos_<channel>_per_mm2`), with *labeled %*, `<channel>_labelled` and the threshold it used (`<channel>_labelled_threshold`, `<channel>_labelled_from`); with the threshold each channel's calls used in that section (`pos_<channel>_threshold`) and whether the data set it (`pos_<channel>_separated`: 1 two groups, 0 one group, so the threshold set by hand) |
 | `atlas_regions_totals.csv` | each region (and hemisphere) over the whole series: the number of sections it is in, its areas summed, its volume from the spacing between sections (the sum of areas times the spacing), the cells counted (and the positive ones, with their share and density over all), and each channel's mean (weighted by area) and sum |
 | `atlas_cells.csv` | every cell counted (*Cells table*): its section, its place on the section and in the atlas (CCFv3 µm), its region and side, and its signal in each *Positive in* channel, its body against its surroundings there (`<channel>_body_vs_surroundings`, with *brighter than surroundings*) and whether it is positive |
+| `section_NNN_cell_masks.tif` | with Cellpose's cells and the *Cells table*: each section's masks at the scan's pixels - 0 where there is no cell, else the cell's number in the section |
 | `section_NNN_labels.tif` | each section's map of structure ids, 32-bit, 5 µm pixels (*Label maps*) |
 | `section_NNN_overlay.png` | each section with the atlas outlines over it, for checking (*Overlays*) |
 | `atlas_registration.json` | every section's box, number and placement, the atlas and the measurement settings, with `atlas_registration_quicknii.json` (the placements for QuickNII and VisuAlign); for a series, one per slide and `atlas_series.json` |
 
 The spacing is *Spacing*, or, left at 0, the median distance between consecutive placed sections.
+
+## Cellpose
+
+[Cellpose](https://www.cellpose.org) finds single cells with a neural network. Choose it where cells
+are resolved (a 10x or 20x objective and finer); with coarse pixels it has little to work on, and
+*Nuclei* is the better choice.
+
+Cellpose is a separate program by its own authors and is not installed with FathomScan. Choosing
+*Cellpose* in the *Cells in* list shows an *Install Cellpose...* button, which says what will be
+fetched and installs it into FathomScan's Python:
+
+- *Cellpose 4* (Cellpose-SAM): one large model for nuclei and cell bodies. It needs an NVIDIA GPU to
+  be practical.
+- *Cellpose 3*: its nuclei and cell-body models. Lighter, and usable without a GPU, at minutes a
+  section.
+
+A Cellpose already installed in FathomScan's Python is used as it is. Its models are downloaded from
+its authors' servers the first time it runs. See Cellpose's own site for its license and the terms of
+its models.
+
+With Cellpose chosen, the list beside it sets what to find - *nuclei* (a nuclear stain) or *cell
+bodies* (a marker that fills the cell) - and the size is their typical diameter. What Cellpose finds
+in a section is kept, so it is run once for each section and setting. *Positive in*, the thresholds,
+the tables and the 3D view work on Cellpose's cells as on the built-in ones.
+
+Cellpose gives each cell's mask, not only its position, and FathomScan keeps it:
+
+- With *show* ticked and the view zoomed in, each cell is drawn by its outline.
+- *Cell mask* is offered in the *Positive in* list of measures: the marker's mean inside each cell's
+  own mask, in *Cell body*'s units, and with *brighter than surroundings* as there. With masks of nuclei and a
+  marker that stays out of the nucleus, *Cell body* is the better choice.
+- The cells table has each cell's area, and each section's masks are saved with it
+  (`section_NNN_cell_masks.tif`).
 
 ## Pictures
 
