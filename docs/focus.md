@@ -8,8 +8,7 @@ FathomScan has two ways of finding focus, and they answer different questions.
 [Zaber's own description](https://www.zaber.com/articles/autofocus) it measures "the position of
 the first air-glass interface" — the top of the coverslip — and holds a fixed offset from it. It
 is fast, works on an empty field, and does not care what the specimen looks like. What it cannot
-do is find the specimen: the tissue sits tens of micrometers below the coverslip (40–90 µm on
-these slides), and that gap changes with the slide, the mountant and the coverslip.
+do is find the specimen: the tissue sits tens of micrometers below the coverslip (typically 40–90 µm), and that gap changes with the slide, the mountant and the coverslip.
 
 **The image sweep finds the specimen.** It steps the focus through the tissue, measures sharpness
 on the actual image, and takes the peak. It is the only mechanism that looks at what you want in

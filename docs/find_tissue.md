@@ -24,7 +24,7 @@ under the corners.
    timestamp. Every part of the search is seen, and each slide is planned while the next one is
    looked at.
 
-   The older ways stop at each field: *every other field* (a checkerboard, then wherever tissue
+   The other two settings stop at each field: *every other field* (a checkerboard, then wherever tissue
    runs over a field's edge) or *every field*.
 
    It learns the level between glass and tissue from what it sees, as the atlas does.

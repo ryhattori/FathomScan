@@ -70,15 +70,12 @@ for Allen's names choose the Allen CCFv3 atlas. The Kim labels begin about 1 mm 
 (875-980 µm), so FathomScan takes the bulb's front from the Allen CCFv3: the same regions everywhere
 else, and outlines on the bulb tips that begin a whole-brain series. The Kim atlas's first version is
 offered so too, at 10 and 25 µm, and the Allen CCFv3 at 10 and 25 µm; all share the CCFv3 space, so
-placements carry over between them. A registration made with the Kim labels alone (the default before
-23 October 2026) opens with the same atlas with the bulb's front. The atlases come from BrainGlobe's atlas
+placements carry over between them. The atlases come from BrainGlobe's atlas
 repository, downloaded the first time one is chosen (a few hundred MB at 20 or 25 µm, about 1.4 GB each at
 10 µm) into `~\.brainglobe`, where brainglobe-atlasapi finds them too; the ones with the bulb's front are
 then made on your computer from two of them. In making them, a piece of cortex labeled inside other tissue
 takes the label round it: the Kim labels mark two small islands in the lateral hypothalamus (AP 8 mm)
-as Cg2 layer 2/3, which would otherwise count toward Cg2 and draw Cg2 outlines there. Those made
-before 12 November 2026 (version 1.0) are made again the next time the atlas is opened (version 1.1;
-the old folder is kept).
+as Cg2 layer 2/3, which would otherwise count toward Cg2 and draw Cg2 outlines there.
 
 The atlases are their sources', not FathomScan's, and come under their terms, not its GPL. All of them
 are in the Allen CCFv3 space and the Kim atlas's reference brain is Allen's. Under the Allen Institute's
@@ -105,8 +102,8 @@ differently, select sections in the list (Ctrl- or Shift-click): *Join* makes th
 largest pieces matched as its halves, the rest set in as they lie - and *Split* takes a section apart into the
 pieces it was made of. Either discards their placements: place them again. *Find again* finds this
 slide's sections afresh; *Find sections again…* under *1 Place the sections* does it on every slide of
-the series and then places them (*Find and place*) - after updating FathomScan, to have a series
-registered before found with the new code. Both discard placements, landmarks, Joins and Splits.
+the series and then places them (*Find and place*) - use it after an update so that a series registered with an earlier version is found
+again with the current one. Both discard placements, landmarks, Joins and Splits.
 
 ## The plane they were cut in
 
@@ -131,7 +128,7 @@ mounted face down and snaps the outlines to the tissue (each can be turned off u
   *in order, evenly spaced* (give the distance between
   consecutive section numbers), or each section placed *on its own*. Set *Numbers run* if you know
   which way: a few misread sections then cannot turn the series round.
-- otherwise - for sagittal and horizontal series, or before DEPTH's network is downloaded - by
+- otherwise - for sagittal and horizontal series - by
   searching the atlas's planes for each section: positions along the series, but no tilt or rotation.
   Check every section; sagittal ones are searched in one hemisphere (the two are mirror images, so no
   image can tell them apart).
@@ -169,9 +166,8 @@ the box. A section that fits the atlas far worse than its neighbors do is tried 
 takes one only where it fits better. Every section is kept inside the atlas along the series: none is set in front
 of the plane where the atlas's brain is large enough to hold it ("moved inside the atlas's brain").
 
-DEPTH's network is Built with DINOv3: its encoder started from Meta's DINOv3 ConvNeXt-Tiny. Its weights are
-under the DINOv3 License (`DINOv3_LICENSE.md`, downloaded with them), not FathomScan's GPL, which is
-why they are a separate download. The network was trained in part on Allen Institute sections (in situ
+DEPTH's network is Built with DINOv3: its encoder started from Meta's DINOv3 ConvNeXt-Tiny. Its weights come with DEPTH and are under the DINOv3 License (`DINOv3_LICENSE.md`, beside them), not
+FathomScan's GPL. The network was trained in part on Allen Institute sections (in situ
 hybridization and connectivity), and its atlas masks are derived from the CCFv3, so the Allen Institute's
 terms apply to them as to the atlases.
 
@@ -263,9 +259,9 @@ Choose what to measure:
 | | |
 |---|---|
 | *Region areas* | mm² of each region in each section |
-| *Intensity* | the mean, median, sum or 95th percentile of any of the channels, over every full-resolution pixel of the region; *labeled %*: the share of the region's tissue labeled in the channel - the channel over a cell body (12 µm) at each pixel, over the section's dimmest tissue, past a threshold taken, in this order, from the cells' signals in that channel where they part in two (with *Cells in* and the channel under *Positive in*: labeled area and positive cells on the same threshold), from the pixels' own two humps, or from the *Positive in* threshold (`<channel>_labelled_from`: cells, pixels or manual). For a reporter in many cells (mRuby in Camk2a cells) this is the reliable measure at 4x, where single cells cannot be told apart. It counts labeled neuropil and fiber tracts too - a reporter that fills the cell fills its axons and dendrites - so a region can be mostly labeled with few labeled cell bodies |
+| *Intensity* | the mean, median, sum or 95th percentile of any of the channels, over every full-resolution pixel of the region; *labeled %*: the share of the region's tissue labeled in the channel - the channel over a cell body (12 µm) at each pixel, over the section's dimmest tissue, past a threshold taken, in this order, from the cells' signals in that channel where they part in two (with *Cells in* and the channel under *Positive in*: labeled area and positive cells on the same threshold), from the pixels' own two humps, or from the *Positive in* threshold (`<channel>_labelled_from`: cells, pixels or manual). For a reporter expressed in many cells (a cytoplasmic fluorescent protein, for example) this is the reliable measure at 4x, where single cells cannot be told apart. It counts labeled neuropil and fiber tracts too - a reporter that fills the cell fills its axons and dendrites - so a region can be mostly labeled with few labeled cell bodies |
 | *Cells in* | the cells of one channel. *Nuclei* (the default): blobs of a nucleus's size (8 µm, adjustable) standing this many times the tissue's own variation at that size above the rest (4x by default), not within a nucleus of the section's edge. *Spots*: every local maximum this many times the pixel noise above its surroundings - it also counts the grain of dim or evenly stained tissue. *show* marks what is counted in the section shown. At 4x the nuclei through a section's depth overlap: the count is a density to compare between regions and animals imaged the same way, not every cell, and it falls steadily as the threshold rises |
-| *Positive in* | of those cells, the ones positive in other channels - a reporter or marker in a nuclear stain's cells. How it is measured: *Cell body* (the default) - the marker's mean over a cell body (12 µm) round each cell, the glass's level taken off, in units of the section's dimmest tissue (×1 is unlabeled tissue), for markers that fill the cell (mRuby, tdTomato, GCaMP); on its own, every cell in labeled tissue is positive, an unlabeled one among labeled neighbors too. *brighter than surroundings* (on by default where the pixels are 1 µm or finer: 10x, 20x) also asks the cell's body (within 5 µm of the nucleus's center) to be at least as bright as the tissue 9-18 µm round it, so that unlabeled cells among labeled ones are negative. It is not offered at 4x: each 4x pixel holds the whole section's depth, other cells' bodies above and below fill the surroundings, and its calls agreed with 20x's on only 63-69 % of the same cells - at 4x, *positive* means *in labeled tissue*, and *labeled %* is the measure to use. Even at 20x a widefield cell body differs from its surroundings by about ±10 %, so calls near 1.0 are uncertain: check them with *Review cells...*. *At nucleus* - how far the marker stands above its surroundings within a pixel of the nucleus, in that channel's pixel noise, for a nuclear marker (c-Fos). A cell is positive at this many times that measure. With *from the data* (the default), each section's threshold in each channel is where its cells' signals part in two - the dip between two humps of the histogram under the channels; where they form one hump, there is no positive group to tell apart: the window says so, the threshold beside is used, and the tables say which (`pos_<channel>_separated`). Dragging the line in the histogram sets the threshold by hand. Per region: the number, their share of the cells (%) and per mm²; with several channels ticked, also those positive in all of them. With *show*, positive cells are ringed green, the rest magenta |
+| *Positive in* | of those cells, the ones positive in other channels - a reporter or marker in a nuclear stain's cells. How it is measured: *Cell body* (the default) - the marker's mean over a cell body (12 µm) round each cell, the glass's level taken off, in units of the section's dimmest tissue (×1 is unlabeled tissue), for markers that fill the cell (mRuby, tdTomato, GCaMP); on its own, every cell in labeled tissue is positive, an unlabeled one among labeled neighbors too. *brighter than surroundings* (on by default where the pixels are 1 µm or finer: 10x, 20x) also asks the cell's body (within 5 µm of the nucleus's center) to be at least as bright as the tissue 9-18 µm round it, so that unlabeled cells among labeled ones are negative. It is not offered at 4x: each 4x pixel holds the whole section's depth, and other cells' bodies above and below fill the surroundings, so the comparison is unreliable - at 4x, *positive* means *in labeled tissue*, and *labeled %* is the measure to use. Even at 20x a widefield cell body differs from its surroundings by about ±10 %, so calls near 1.0 are uncertain: check them with *Review cells...*. *At nucleus* - how far the marker stands above its surroundings within a pixel of the nucleus, in that channel's pixel noise, for a nuclear marker (c-Fos). A cell is positive at this many times that measure. With *from the data* (the default), each section's threshold in each channel is where its cells' signals part in two - the dip between two humps of the histogram under the channels; where they form one hump, there is no positive group to tell apart: the window says so, the threshold beside is used, and the tables say which (`pos_<channel>_separated`). Dragging the line in the histogram sets the threshold by hand. Per region: the number, their share of the cells (%) and per mm²; with several channels ticked, also those positive in all of them. With *show*, positive cells are ringed green, the rest magenta |
 
 and how: the hemispheres separately or together; the finest regions the atlas draws, regions
 merged to a level of its ontology, or every structure with its subregions included; and only pixels

@@ -65,5 +65,5 @@ All of them are generated, so they can be remade after any change:
 | `python tools/make_docs_figures.py` | the schematics: `docs/figures/*.svg` → PNG |
 | `python tools/make_docs_shots.py [SCAN_DIR --refs DIR --objective 4]` | the screenshots, from the real window with no hardware; given a scan, its fields are replayed into the mosaic |
 | `python tools/make_docs_examples.py SCAN_DIR` | the example images, from a scan's stitched files |
-| `python tools/make_docs_atlas.py SCAN_AREA_DIR [--section N]` | the atlas window, its sections placed (by DEPTH where its network is downloaded), and the brain rebuilt from them in the 3D explorer |
+| `python tools/make_docs_atlas.py SCAN_AREA_DIR [--section N]` | the atlas window, its sections placed (by DEPTH), and the brain rebuilt from them in the 3D explorer |
 | `python tools/make_banner.py` | the README banner |

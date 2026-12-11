@@ -2,7 +2,7 @@
 
 ## Hardware
 
-FathomScan was built against, and is used daily on:
+FathomScan was developed and tested on the following hardware:
 
 - **Zaber Nucleus** stage: X-ADR130B100B (XY), X-LDA025A (focus), X-FCR06C-S (filter turret),
   X-LCA4 (three-channel LED illuminator)
@@ -104,7 +104,7 @@ Double-click **`run_fathomscan.bat`**, or from the environment:
 python -m fathomscan
 ```
 
-`run_fathomscan.bat` looks for a conda environment named `fathomscan` (or `zaberscope`) under
+`run_fathomscan.bat` looks for a conda environment named `fathomscan` under
 `miniconda3`, `anaconda3` or `miniforge3` in your user folder; edit the folders at its top if yours
 lives elsewhere. A desktop shortcut to it
 starts FathomScan like any other program.
