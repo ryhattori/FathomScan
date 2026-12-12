@@ -8,7 +8,8 @@ Two options run the steps in sequence on their own:
   used as they are, without showing them for approval, and the scan starts at once. The overviews
   are still saved for a look later.
 - **Then register the brain sections to an atlas** (under the saving options): see
-  [Brain atlas registration](atlas.md).
+  [Brain atlas registration](atlas.md). *Sections mounted* under it says whether the sections lie on
+  each slide in rows or in columns, the order they are numbered and placed in.
 
 With both ticked, the button reads **Find, scan and register**. One click finds the tissue, scans
 it, places the sections in the atlas, snaps their outlines to the tissue and rebuilds the brain in

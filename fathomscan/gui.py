@@ -1316,6 +1316,17 @@ class SquareCameraDialog(QDialog):
 
 
 class MainWindow(QMainWindow):
+    def _show_atlas_order(self) -> None:
+        """The choice of how sections are numbered, as saved (the atlas window may have changed it)."""
+        if hasattr(self, "cmb_atlas_order"):
+            v = str(make_settings().value("atlas/reading_order", "rows"))
+            self.cmb_atlas_order.setCurrentIndex(max(0, self.cmb_atlas_order.findData(v)))
+
+    def changeEvent(self, event) -> None:                       # noqa: N802
+        if event.type() == QEvent.ActivationChange and self.isActiveWindow():
+            self._show_atlas_order()
+        super().changeEvent(event)
+
     def __init__(self, restore: bool = True, auto_camera: bool = True,
                  auto_stage: bool = True) -> None:
         """The auto_* flags are switched off by tests so a run is reproducible
@@ -2799,11 +2810,33 @@ class MainWindow(QMainWindow):
             "the order they were scanned), places them automatically and rebuilds the\n"
             "brain in 3D. For a scan already made: DEPTH > Register the last scan.")
         self.chk_atlas_after.toggled.connect(lambda _on: (self._refresh_find_button(), self._save_soon()))
+        # How the sections lie on each slide, which is the order DEPTH numbers them in and places the series by:
+        # DEPTH's own setting (atlas/reading_order, in this program's settings), shared with its window's choice
+        # beside 'Reading order' and read by fathomscan.atlasprep when it finds the sections during the scan.
+        self.cmb_atlas_order = QComboBox()
+        self.cmb_atlas_order.addItem("in rows", "rows")
+        self.cmb_atlas_order.addItem("in columns", "columns")
+        self.cmb_atlas_order.setToolTip(
+            "The order the sections were mounted on each slide, from the first section cut:\n"
+            "rows from the top, left to right within a row, or columns from the left, top to\n"
+            "bottom within a column. DEPTH numbers the sections in this order and places the\n"
+            "series by it. The same choice as beside 'Reading order' in the atlas window.")
+        self._show_atlas_order()
+        self.cmb_atlas_order.activated.connect(
+            lambda _i: make_settings().setValue("atlas/reading_order", self.cmb_atlas_order.currentData()))
+        order_row = QWidget()
+        order_lay = QHBoxLayout(order_row)
+        order_lay.setContentsMargins(22, 0, 0, 0)
+        order_lay.addWidget(QLabel("Sections mounted"))
+        order_lay.addWidget(self.cmb_atlas_order)
+        order_lay.addStretch(1)
         from . import _depth                                    # noqa: PLC0415
         if not _depth.available():                              # the atlas part is DEPTH's, and DEPTH is not here
             self.chk_atlas_after.setEnabled(False)
             self.chk_atlas_after.setToolTip(_depth.MISSING)
+            order_row.setEnabled(False)
         sec.add_widget(self.chk_atlas_after)
+        sec.add_widget(order_row)
 
         form = self._form()
         self.laser_mode = QComboBox()
@@ -13016,6 +13049,7 @@ class MainWindow(QMainWindow):
             # per objective: the channels, focus exposure, field of view and reach limits last used with it
             "lens_profiles": self._lens_profiles_for_save(),
             "atlas_after_scan": self.chk_atlas_after.isChecked(),
+            "atlas_reading_order": self.cmb_atlas_order.currentData(),
             "find_then_scan": self.chk_find_then_scan.isChecked(),
             "find_slots": None if self.holder_slots is None else sorted(self.holder_slots),
             "output_dir": self.out_dir.text(),
@@ -13148,6 +13182,9 @@ class MainWindow(QMainWindow):
         self._apply_reach()
         from . import _depth                                    # noqa: PLC0415
         self.chk_atlas_after.setChecked(bool(cfg.get("atlas_after_scan", False)) and _depth.available())
+        if cfg.get("atlas_reading_order") in ("rows", "columns"):
+            make_settings().setValue("atlas/reading_order", cfg["atlas_reading_order"])
+            self._show_atlas_order()
         self.chk_find_then_scan.setChecked(bool(cfg.get("find_then_scan", False)))
         slots = cfg.get("find_slots")
         self.holder_slots = None if slots is None else {int(v) for v in slots}

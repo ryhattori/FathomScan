@@ -19,8 +19,9 @@ in the atlas's space, to explore in coronal, sagittal and horizontal views and i
     section stay together in that section's place.
 
     Sections mounted in columns (top to bottom, then the next column to the right) are numbered that
-    way when *by columns* is chosen, either when the slides are opened or beside *Reading order* in the
-    window. Each column is then kept straight in the same way, within half a section's width. Sections
+    way when *in columns* is chosen under **Then register the brain sections to an atlas** (*Sections
+    mounted*), which the scan's own path to the atlas follows, or *by columns* when the slides are
+    opened or beside *Reading order* in the window. These are one setting, kept on the computer. Each column is then kept straight in the same way, within half a section's width. Sections
     mounted in any other pattern (back and forth along the rows, for example) can be put in order in the
     list before they are placed. The list is described under [The sections](#the-sections).
 
@@ -50,7 +51,9 @@ button: on screen and in exported images), *Names*, the pixel size drawn and *La
 ## Straight after a scan
 
 With **Then register the brain sections to an atlas** ticked (under the
-saving options), this happens without any clicks:
+saving options), this happens without any clicks. Set *Sections mounted* under it (*in rows* or *in
+columns*) to how the sections lie on the slides before the scan, since the series is placed in that
+order:
 
 - **During the scan:** each slide is prepared as soon as its stitched images are written, while the
   stage scans the next one. Its sections are found, read by DEPTH, and their images kept in
