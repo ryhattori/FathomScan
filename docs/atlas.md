@@ -50,10 +50,10 @@ button: on screen and in exported images), *Names*, the pixel size drawn and *La
 
 ## Straight after a scan
 
-With **Then register the brain sections to an atlas** ticked (under the
-saving options), this happens without any clicks. Set *Sections mounted* under it (*in rows* or *in
-columns*) to how the sections lie on the slides before the scan, since the series is placed in that
-order:
+With **Then register the brain sections to an atlas** ticked (under *Acquisition*, or *After
+finding: scan them and register to an atlas*), this happens without any clicks. Set *Sections
+mounted* under it (*in rows* or *in columns*) to how the sections lie on the slides before the scan,
+since the series is placed in that order:
 
 - **During the scan:** each slide is prepared as soon as its stitched images are written, while the
   stage scans the next one. Its sections are found, read by DEPTH, and their images kept in

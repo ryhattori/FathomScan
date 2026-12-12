@@ -93,7 +93,7 @@ While it runs, the mosaic fills in field by field and the clock in the status ba
 **Abort** finishes the current field and stops. The fields imaged so far stay on disk, and a
 stitched file that was not finished keeps `.part` in its name.
 
-With **Then register the brain sections to an atlas** ticked (under the saving options), the
+With **Then register the brain sections to an atlas** ticked (under *Acquisition*), the
 atlas window opens when the scan ends and places the sections: see
 [Brain atlas registration](atlas.md).
 

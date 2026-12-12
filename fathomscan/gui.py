@@ -1317,10 +1317,45 @@ class SquareCameraDialog(QDialog):
 
 class MainWindow(QMainWindow):
     def _show_atlas_order(self) -> None:
-        """The choice of how sections are numbered, as saved (the atlas window may have changed it)."""
-        if hasattr(self, "cmb_atlas_order"):
-            v = str(make_settings().value("atlas/reading_order", "rows"))
-            self.cmb_atlas_order.setCurrentIndex(max(0, self.cmb_atlas_order.findData(v)))
+        """The choice of how sections are numbered, as saved (the atlas window may have changed it), in both
+        'Sections mounted' boxes (under 'After finding' and under 'Then register ...')."""
+        v = str(make_settings().value("atlas/reading_order", "rows"))
+        for name in ("cmb_atlas_order", "cmb_atlas_order_find"):
+            if hasattr(self, name):
+                cmb = getattr(self, name)
+                cmb.setCurrentIndex(max(0, cmb.findData(v)))
+
+    def _set_atlas_order(self, cmb) -> None:
+        make_settings().setValue("atlas/reading_order", cmb.currentData())
+        self._show_atlas_order()
+
+    def _after_find_value(self) -> str:
+        """What one click on the Find button does, from the two settings behind it."""
+        if not self.chk_find_then_scan.isChecked():
+            return "approve"
+        return "register" if hasattr(self, "chk_atlas_after") and self.chk_atlas_after.isChecked() else "scan"
+
+    def _show_after_find(self) -> None:
+        """'After finding' shows the two settings behind it ('Then register ...' can also change under
+        Acquisition); 'Sections mounted' under it only when the sections are registered."""
+        if not hasattr(self, "cmb_after_find"):
+            return
+        v = self._after_find_value()
+        self.cmb_after_find.blockSignals(True)
+        self.cmb_after_find.setCurrentIndex(max(0, self.cmb_after_find.findData(v)))
+        self.cmb_after_find.blockSignals(False)
+        self.row_order_find.setVisible(v == "register")
+        if hasattr(self, "row_order_acq"):
+            self.row_order_acq.setEnabled(self.chk_atlas_after.isChecked() and self.chk_atlas_after.isEnabled())
+
+    def _after_find_chosen(self, _i: int = 0) -> None:
+        """'After finding' chosen: one click finds the tissue and shows the areas, or scans them, or scans and
+        registers them ('Then register ...' under Acquisition follows, so both say the same)."""
+        v = self.cmb_after_find.currentData()
+        self.chk_find_then_scan.setChecked(v != "approve")
+        if v in ("scan", "register") and hasattr(self, "chk_atlas_after"):
+            self.chk_atlas_after.setChecked(v == "register")
+        self._show_after_find()
 
     def changeEvent(self, event) -> None:                       # noqa: N802
         if event.type() == QEvent.ActivationChange and self.isActiveWindow():
@@ -2496,10 +2531,47 @@ class MainWindow(QMainWindow):
             "One click for the lot: the tissue is looked for, the proposed areas are used as\n"
             "they are (not shown for approval - the overviews are saved in tissue_surveys for a\n"
             "look later) and the scan starts at once. With 'Then register the brain sections to\n"
-            "an atlas' ticked too (under the saving options), the sections are then placed in\n"
+            "an atlas' ticked too (under Acquisition), the sections are then placed in\n"
             "the atlas and the brain rebuilt in 3D: slides to atlas from one click.")
-        self.chk_find_then_scan.toggled.connect(lambda _on: (self._refresh_find_button(), self._save_soon()))
-        form_find.addRow("", self.chk_find_then_scan)
+        self.chk_find_then_scan.toggled.connect(
+            lambda _on: (self._refresh_find_button(), self._show_after_find(), self._save_soon()))
+        self.chk_find_then_scan.setParent(sec)               # set by 'After finding' below; not shown itself
+        self.chk_find_then_scan.hide()
+        # What one click on the Find button does, in one choice (12 Dec 2026: two checkboxes in two boxes
+        # were hard to read). Registering ticks 'Then register ...' under Acquisition, which also serves
+        # scans started with Start.
+        self.cmb_after_find = QComboBox()
+        self.cmb_after_find.addItem("show the areas for approval", "approve")
+        self.cmb_after_find.addItem("scan them", "scan")
+        self.cmb_after_find.addItem("scan them and register to an atlas", "register")
+        self.cmb_after_find.setToolTip(
+            "What one click on the button below does once the tissue is found:\n"
+            "- show the areas for approval: the proposed areas are drawn; scan them with Start;\n"
+            "- scan them: the areas are used as they are and the scan starts at once (the\n"
+            "  overviews are saved in tissue_surveys for a look later);\n"
+            "- scan them and register to an atlas: then the sections are placed in the atlas and\n"
+            "  the brain rebuilt in 3D - slides to atlas from one click. This ticks 'Then\n"
+            "  register the brain sections to an atlas' under Acquisition.")
+        self.cmb_after_find.activated.connect(lambda _i: (self._after_find_chosen(), self._save_soon()))
+        form_find.addRow("After finding", self.cmb_after_find)
+        self.cmb_atlas_order_find = QComboBox()
+        self.cmb_atlas_order_find.addItem("in rows", "rows")
+        self.cmb_atlas_order_find.addItem("in columns", "columns")
+        self.cmb_atlas_order_find.setToolTip(
+            "The order the sections were mounted on each slide, from the first section cut:\n"
+            "rows from the top, left to right within a row, or columns from the left, top to\n"
+            "bottom within a column. DEPTH numbers the sections in this order and places the\n"
+            "series by it. The same choice as under 'Then register ...' and beside 'Reading\n"
+            "order' in the atlas window.")
+        self.cmb_atlas_order_find.activated.connect(lambda _i: self._set_atlas_order(self.cmb_atlas_order_find))
+        self.row_order_find = QWidget()
+        lay_of = QHBoxLayout(self.row_order_find)
+        lay_of.setContentsMargins(0, 0, 0, 0)
+        lay_of.addWidget(QLabel("Sections mounted"))
+        lay_of.addWidget(self.cmb_atlas_order_find)
+        lay_of.addStretch(1)
+        self.row_order_find.hide()
+        form_find.addRow("", self.row_order_find)
         sec.add_layout(form_find)
         self.btn_find_tissue = QPushButton("Find the tissue")
         self.btn_find_tissue.setToolTip(
@@ -2809,7 +2881,8 @@ class MainWindow(QMainWindow):
             "when the scan ends, the atlas window opens on all the scanned slides (in\n"
             "the order they were scanned), places them automatically and rebuilds the\n"
             "brain in 3D. For a scan already made: DEPTH > Register the last scan.")
-        self.chk_atlas_after.toggled.connect(lambda _on: (self._refresh_find_button(), self._save_soon()))
+        self.chk_atlas_after.toggled.connect(
+            lambda _on: (self._refresh_find_button(), self._show_after_find(), self._save_soon()))
         # How the sections lie on each slide, which is the order DEPTH numbers them in and places the series by:
         # DEPTH's own setting (atlas/reading_order, in this program's settings), shared with its window's choice
         # beside 'Reading order' and read by fathomscan.atlasprep when it finds the sections during the scan.
@@ -2822,8 +2895,7 @@ class MainWindow(QMainWindow):
             "bottom within a column. DEPTH numbers the sections in this order and places the\n"
             "series by it. The same choice as beside 'Reading order' in the atlas window.")
         self._show_atlas_order()
-        self.cmb_atlas_order.activated.connect(
-            lambda _i: make_settings().setValue("atlas/reading_order", self.cmb_atlas_order.currentData()))
+        self.cmb_atlas_order.activated.connect(lambda _i: self._set_atlas_order(self.cmb_atlas_order))
         order_row = QWidget()
         order_lay = QHBoxLayout(order_row)
         order_lay.setContentsMargins(22, 0, 0, 0)
@@ -2835,8 +2907,14 @@ class MainWindow(QMainWindow):
             self.chk_atlas_after.setEnabled(False)
             self.chk_atlas_after.setToolTip(_depth.MISSING)
             order_row.setEnabled(False)
+            item = self.cmb_after_find.model().item(self.cmb_after_find.findData("register"))
+            item.setEnabled(False)
+            item.setToolTip(_depth.MISSING)
         sec.add_widget(self.chk_atlas_after)
         sec.add_widget(order_row)
+        self.row_order_acq = order_row
+        self._show_atlas_order()
+        self._show_after_find()
 
         form = self._form()
         self.laser_mode = QComboBox()
