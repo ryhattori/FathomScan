@@ -16,16 +16,24 @@ in the atlas's space, to explore in coronal, sagittal and horizontal views and i
     the first slide, fill each row from left to right before starting the next, and fill the slides one
     after another. Keep each row level, because a section whose center lies more than half a section's
     height above or below the rest of its row is read as the start of a new row. The pieces of a torn
-    section stay together in that section's place. Sections mounted in another pattern (in columns, or
-    back and forth along the rows) can be put in order in the list before they are placed.
-    The list is described under [The sections](#the-sections).
+    section stay together in that section's place.
+
+    Sections mounted in columns (top to bottom, then the next column to the right) are numbered that
+    way when *by columns* is chosen, either when the slides are opened or beside *Reading order* in the
+    window. Each column is then kept straight in the same way, within half a section's width. Sections
+    mounted in any other pattern (back and forth along the rows, for example) can be put in order in the
+    list before they are placed. The list is described under [The sections](#the-sections).
 
 ## Opening
 
 *DEPTH → Register scans or images…* asks for the slides, several at once: *Add a folder…*
 lists every scanned area under a folder (a whole scan's areas in the order they were scanned, or scans
 of several days), and *Add images…* takes image files - a slide scanned elsewhere, or sections
-photographed - each made a slide of its own (give its pixel size if the file does not say). Untick
+photographed - each made a slide of its own (give its pixel size if the file does not say). Files of
+one image saved a channel each, such as `slide1_DAPI.tif`, `slide1_GFP.tif` and `slide1_tdTom.tif`, are
+listed as one image with those channels, as long as the part of their names that differs names a channel
+(a stain, fluorescent protein or dye, a wavelength, or a channel number such as `ch1`) and the files have
+the same size and pixel size; a tick box under the list turns this off. Untick
 what you do not want and put the rest in the order the sections were cut; folders and files can also
 be dropped on the list. Everything you do is saved beside the images, in `atlas_registration.json`,
 as you go: open the slides again and you carry on where you left off.
@@ -105,10 +113,13 @@ are joined - halves side by side, bulbs under their hemispheres, and a curved fl
 lying beside the section it came off - and strips along an edge are ignored. Two pieces matched as halves that
 DEPTH reads as each crossing the midline are two whole sections side by side (two medullas look like a pair of
 hemispheres), and are kept apart. The sections are numbered in reading order: rows
-from the top, left to right within a row, from the top left corner to the bottom right. They may lie
+from the top, left to right within a row, from the top left corner to the bottom right, or, with *by
+columns*, columns from the left, top to bottom within a column. They may lie
 at any angle (see *Placing them*); *Turn left / Turn right* turns the slide on screen (the files are
 not changed). In the list, untick a section to leave it out (it keeps its number, so the spacing of the others
-stays right), drag one to another place, or use *Reading order* and *Reverse*. *Draw one…* adds a
+stays right), drag one to another place, or use *Reading order* and *Reverse*; the choice beside *Reading
+order* (*by rows* or *by columns*) numbers this slide's sections that way, and the slides found after it
+too. *Draw one…* adds a
 section that was missed, or one that was joined to a neighbor (untick the joined one). To group pieces
 differently, select sections in the list (Ctrl- or Shift-click): *Join* makes them one section - its two
 largest pieces matched as its halves, the rest set in as they lie - and *Split* takes a section apart into the
