@@ -268,9 +268,20 @@ img.cast { display: block; margin: 0.5rem auto 1rem; max-width: 100%; height: au
   color: var(--md-default-fg-color--light);
 }
 
-@media (max-width: 1200px) {
+/* four steps in one line down to phone width: tighter cards when the line is narrow */
+@media (max-width: 1400px) {
+  .md-typeset a.docs-step {
+    grid-template-columns: 1.7rem 1fr;
+    column-gap: 0.45rem;
+    padding: 0.6rem 0.65rem;
+  }
+  .docs-step .n {
+    width: 1.7rem;
+    height: 1.7rem;
+    font-size: 0.75rem;
+  }
   .docs-steps {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 0.55rem;
   }
 }
 

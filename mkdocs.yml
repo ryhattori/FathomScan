@@ -89,7 +89,7 @@ extra:
     - assets/javascripts/iframe-worker-shim.js
 
 extra_css:
-  - stylesheets/extra.css
+  - stylesheets/extra.css?v=20261214
 
 extra_javascript:
   - assets/javascripts/zoom.js
