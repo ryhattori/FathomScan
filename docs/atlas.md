@@ -306,6 +306,103 @@ inside it. *Measure and export…* writes, into a folder you choose:
 
 The spacing is *Spacing*, or, left at 0, the median distance between consecutive placed sections.
 
+While it measures, a window shows how many sections are done. *Cancel* in it stops the measuring:
+the sections under way finish the step they are in, and no tables are written (with Cellpose's
+cells, the masks of the sections already done stay in the folder).
+
+## Plots and summary
+
+*Plots and summary…* (in step 3, and under *Atlas* in the 3D tab) shows what was measured as plots and
+a summary table, in a *Plots* tab beside the registration. It measures the placed sections as
+*Measure and export* does, with the settings under *Measurement options*. If nothing has changed
+since the last measuring (by *Measure and export*, by *By a measure* in 3D, or an earlier *Plots and
+summary*), those numbers are used again and nothing is measured. While it measures, *Cancel* in the
+progress window stops it.
+
+What can be plotted is what was measured: tick *Cells in*, *Positive in*, *labeled %* or the
+intensities under *Measurement options* first. With *Left and right hemispheres separately* ticked
+there, every plot can show the left and the right apart.
+
+### The controls
+
+On the left of the tab, from the top:
+
+| control | what it does |
+|---|---|
+| *Plot* | which of the five plots below |
+| *Measure* | what the plot shows: positive cells per mm² and their share of the cells, cells per mm², labeled %, mean intensity, then counts, volume, area summed over the sections and summed intensity - each as measured |
+| *Hemispheres* | *Left and right apart* (a bar or line each), *Both together*, *Left only* or *Right only*. Measured without *Left and right hemispheres separately*: both together only |
+| *Regions* | *As measured (finest)* - the atlas's own regions, a cortical area's layers apart - or a level of the atlas's hierarchy, each region with all its subregions: level 7, for example, gives the isocortex's areas (motor, somatosensory, visual...) |
+| *Within* | only the regions inside this one (type a name or an acronym) |
+| *How many* | how many regions the ranked plot shows |
+| *Smallest area* | regions with less tissue than this over the series are left out: a sliver's density rests on few pixels |
+| *Region* | the region whose layers (or parts) are shown |
+
+The toolbar over the plot zooms, pans and goes back to the whole plot. *Measure again* (top right)
+measures anew, for example after changing a setting; *Open a table…* plots an `atlas_regions.csv`
+written before, from this series or another, with no images needed.
+
+### Regions ranked
+
+![Regions ranked: the isocortex's areas at level 7, labeled % in 568, left and right side by side](shots/plots_top.png){ .screenshot style="width:100%" }
+
+The regions with the highest value, highest first, left and right side by side. The order is that of
+both sides together. Here, the labeled % in a red reporter over the isocortex's areas (*Regions*:
+level 7, *Within*: Isocortex): the cingulate and infralimbic areas lead, and the frontal association
+area differs between the sides.
+
+### Layers of a region
+
+![Layers of a region: the isocortex's layers 1 to 6b, labeled % in 568, left and right](shots/plots_layers.png){ .screenshot style="width:100%" }
+
+A cortical region's layers, from layer 1 to 6b, left and right. For a large region such as
+*Isocortex*, each layer is pooled over all its areas (every area's layer 5 together); for one area
+(*MOp*, for example) its own layers. A region without layers (the hippocampus, the thalamus) gives
+its parts instead.
+
+### Along the series
+
+![Along the series: labeled % in 568 in each section from front to back, for the cortical plate, the striatum and the motor midbrain, left as solid lines and right as dashed](shots/plots_ap.png){ .screenshot style="width:100%" }
+
+The value in each section, from the front of the brain to the back (the section's position in the
+atlas, mm from its front), for the regions in the list - each with its subregions. *Add* puts the
+region in the box above into the list; *Take out* removes the regions selected in it. The list
+starts with the three largest regions. Left and right are a solid and a dashed line. A section
+without the region has no point there.
+
+### Left against right
+
+![Left against right: 568-positive cells per mm2, each region's left value against its right, with the line of equality and the regions furthest from it named](shots/plots_lr.png){ .screenshot style="width:100%" }
+
+Each region's left value (x) against its right (y), one circle a region, with the dashed line where
+they are equal. The regions furthest from the line are named. Only regions measured on both sides
+are shown; it needs *Left and right hemispheres separately* in the measuring.
+
+### Summary table
+
+![Summary table: sections, regions, AP range, section spacing and each measure over the whole series, both sides and each side, then the settings](shots/plots_summary.png){ .screenshot style="width:100%" }
+
+The whole series in one table: the number of sections and regions, the AP range in the atlas, the
+spacing between sections, each measure over the whole brain (both sides, left, right), and the
+settings it was measured with.
+
+### How the numbers are put together
+
+Each region's numbers over the series are added up as `atlas_regions_totals.csv` adds them: counts,
+areas and sums are added; means and labeled shares are weighted by area; densities and the share of
+positive cells are taken over the sums (all the positive cells over all the area, not a mean of the
+sections' densities). A region at a coarser level holds all its subregions' pixels and cells. Volume
+is the area summed times the spacing between sections (*Spacing*, or the median distance between
+consecutive placed sections).
+
+### Saving
+
+| button | writes |
+|---|---|
+| *Save plot…* | the plot as PDF, SVG or PNG (300 dpi), with its numbers as CSV beside it. In PDF and SVG the text stays text, so it can be edited in Illustrator or Inkscape |
+| *Save numbers…* | the numbers of the plot (or the table) alone, as CSV |
+| *Save every plot…* | every plot, as each is set now, into one folder: PDF, SVG and PNG with its CSV |
+
 ## Cellpose
 
 [Cellpose](https://www.cellpose.org) finds single cells with a neural network. Choose it where cells

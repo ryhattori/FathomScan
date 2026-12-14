@@ -1332,6 +1332,111 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#plots-and-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plots and summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Plots and summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regions-ranked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regions ranked
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layers-of-a-region" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layers of a region
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#along-the-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Along the series
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#left-against-right" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Left against right
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summary-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-the-numbers-are-put-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the numbers are put together
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#cellpose" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1810,6 +1915,111 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#plots-and-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plots and summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Plots and summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regions-ranked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regions ranked
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layers-of-a-region" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layers of a region
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#along-the-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Along the series
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#left-against-right" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Left against right
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summary-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-the-numbers-are-put-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the numbers are put together
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#cellpose" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2223,6 +2433,125 @@ inside it. <em>Measure and export…</em> writes, into a folder you choose:</p>
 </tbody>
 </table>
 <p>The spacing is <em>Spacing</em>, or, left at 0, the median distance between consecutive placed sections.</p>
+<p>While it measures, a window shows how many sections are done. <em>Cancel</em> in it stops the measuring:
+the sections under way finish the step they are in, and no tables are written (with Cellpose's
+cells, the masks of the sections already done stay in the folder).</p>
+<h2 id="plots-and-summary">Plots and summary<a class="headerlink" href="#plots-and-summary" title="Permanent link">&para;</a></h2>
+<p><em>Plots and summary…</em> (in step 3, and under <em>Atlas</em> in the 3D tab) shows what was measured as plots and
+a summary table, in a <em>Plots</em> tab beside the registration. It measures the placed sections as
+<em>Measure and export</em> does, with the settings under <em>Measurement options</em>. If nothing has changed
+since the last measuring (by <em>Measure and export</em>, by <em>By a measure</em> in 3D, or an earlier <em>Plots and
+summary</em>), those numbers are used again and nothing is measured. While it measures, <em>Cancel</em> in the
+progress window stops it.</p>
+<p>What can be plotted is what was measured: tick <em>Cells in</em>, <em>Positive in</em>, <em>labeled %</em> or the
+intensities under <em>Measurement options</em> first. With <em>Left and right hemispheres separately</em> ticked
+there, every plot can show the left and the right apart.</p>
+<h3 id="the-controls">The controls<a class="headerlink" href="#the-controls" title="Permanent link">&para;</a></h3>
+<p>On the left of the tab, from the top:</p>
+<table>
+<thead>
+<tr>
+<th>control</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Plot</em></td>
+<td>which of the five plots below</td>
+</tr>
+<tr>
+<td><em>Measure</em></td>
+<td>what the plot shows: positive cells per mm² and their share of the cells, cells per mm², labeled %, mean intensity, then counts, volume, area summed over the sections and summed intensity - each as measured</td>
+</tr>
+<tr>
+<td><em>Hemispheres</em></td>
+<td><em>Left and right apart</em> (a bar or line each), <em>Both together</em>, <em>Left only</em> or <em>Right only</em>. Measured without <em>Left and right hemispheres separately</em>: both together only</td>
+</tr>
+<tr>
+<td><em>Regions</em></td>
+<td><em>As measured (finest)</em> - the atlas's own regions, a cortical area's layers apart - or a level of the atlas's hierarchy, each region with all its subregions: level 7, for example, gives the isocortex's areas (motor, somatosensory, visual...)</td>
+</tr>
+<tr>
+<td><em>Within</em></td>
+<td>only the regions inside this one (type a name or an acronym)</td>
+</tr>
+<tr>
+<td><em>How many</em></td>
+<td>how many regions the ranked plot shows</td>
+</tr>
+<tr>
+<td><em>Smallest area</em></td>
+<td>regions with less tissue than this over the series are left out: a sliver's density rests on few pixels</td>
+</tr>
+<tr>
+<td><em>Region</em></td>
+<td>the region whose layers (or parts) are shown</td>
+</tr>
+</tbody>
+</table>
+<p>The toolbar over the plot zooms, pans and goes back to the whole plot. <em>Measure again</em> (top right)
+measures anew, for example after changing a setting; <em>Open a table…</em> plots an <code>atlas_regions.csv</code>
+written before, from this series or another, with no images needed.</p>
+<h3 id="regions-ranked">Regions ranked<a class="headerlink" href="#regions-ranked" title="Permanent link">&para;</a></h3>
+<p><img alt="Regions ranked: the isocortex's areas at level 7, labeled % in 568, left and right side by side" class="screenshot" src="shots/plots_top.png" style="width:100%" /></p>
+<p>The regions with the highest value, highest first, left and right side by side. The order is that of
+both sides together. Here, the labeled % in a red reporter over the isocortex's areas (<em>Regions</em>:
+level 7, <em>Within</em>: Isocortex): the cingulate and infralimbic areas lead, and the frontal association
+area differs between the sides.</p>
+<h3 id="layers-of-a-region">Layers of a region<a class="headerlink" href="#layers-of-a-region" title="Permanent link">&para;</a></h3>
+<p><img alt="Layers of a region: the isocortex's layers 1 to 6b, labeled % in 568, left and right" class="screenshot" src="shots/plots_layers.png" style="width:100%" /></p>
+<p>A cortical region's layers, from layer 1 to 6b, left and right. For a large region such as
+<em>Isocortex</em>, each layer is pooled over all its areas (every area's layer 5 together); for one area
+(<em>MOp</em>, for example) its own layers. A region without layers (the hippocampus, the thalamus) gives
+its parts instead.</p>
+<h3 id="along-the-series">Along the series<a class="headerlink" href="#along-the-series" title="Permanent link">&para;</a></h3>
+<p><img alt="Along the series: labeled % in 568 in each section from front to back, for the cortical plate, the striatum and the motor midbrain, left as solid lines and right as dashed" class="screenshot" src="shots/plots_ap.png" style="width:100%" /></p>
+<p>The value in each section, from the front of the brain to the back (the section's position in the
+atlas, mm from its front), for the regions in the list - each with its subregions. <em>Add</em> puts the
+region in the box above into the list; <em>Take out</em> removes the regions selected in it. The list
+starts with the three largest regions. Left and right are a solid and a dashed line. A section
+without the region has no point there.</p>
+<h3 id="left-against-right">Left against right<a class="headerlink" href="#left-against-right" title="Permanent link">&para;</a></h3>
+<p><img alt="Left against right: 568-positive cells per mm2, each region's left value against its right, with the line of equality and the regions furthest from it named" class="screenshot" src="shots/plots_lr.png" style="width:100%" /></p>
+<p>Each region's left value (x) against its right (y), one circle a region, with the dashed line where
+they are equal. The regions furthest from the line are named. Only regions measured on both sides
+are shown; it needs <em>Left and right hemispheres separately</em> in the measuring.</p>
+<h3 id="summary-table">Summary table<a class="headerlink" href="#summary-table" title="Permanent link">&para;</a></h3>
+<p><img alt="Summary table: sections, regions, AP range, section spacing and each measure over the whole series, both sides and each side, then the settings" class="screenshot" src="shots/plots_summary.png" style="width:100%" /></p>
+<p>The whole series in one table: the number of sections and regions, the AP range in the atlas, the
+spacing between sections, each measure over the whole brain (both sides, left, right), and the
+settings it was measured with.</p>
+<h3 id="how-the-numbers-are-put-together">How the numbers are put together<a class="headerlink" href="#how-the-numbers-are-put-together" title="Permanent link">&para;</a></h3>
+<p>Each region's numbers over the series are added up as <code>atlas_regions_totals.csv</code> adds them: counts,
+areas and sums are added; means and labeled shares are weighted by area; densities and the share of
+positive cells are taken over the sums (all the positive cells over all the area, not a mean of the
+sections' densities). A region at a coarser level holds all its subregions' pixels and cells. Volume
+is the area summed times the spacing between sections (<em>Spacing</em>, or the median distance between
+consecutive placed sections).</p>
+<h3 id="saving">Saving<a class="headerlink" href="#saving" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>button</th>
+<th>writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Save plot…</em></td>
+<td>the plot as PDF, SVG or PNG (300 dpi), with its numbers as CSV beside it. In PDF and SVG the text stays text, so it can be edited in Illustrator or Inkscape</td>
+</tr>
+<tr>
+<td><em>Save numbers…</em></td>
+<td>the numbers of the plot (or the table) alone, as CSV</td>
+</tr>
+<tr>
+<td><em>Save every plot…</em></td>
+<td>every plot, as each is set now, into one folder: PDF, SVG and PNG with its CSV</td>
+</tr>
+</tbody>
+</table>
 <h2 id="cellpose">Cellpose<a class="headerlink" href="#cellpose" title="Permanent link">&para;</a></h2>
 <p><a href="https://www.cellpose.org">Cellpose</a> finds single cells with a neural network. Choose it where cells
 are resolved (a 10x or 20x objective and finer); with coarse pixels it has little to work on, and

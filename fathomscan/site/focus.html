@@ -1599,6 +1599,19 @@
 
 <h1 id="focus">Focus<a class="headerlink" href="#focus" title="Permanent link">&para;</a></h1>
 <p><img alt="The laser locks on the top of the coverslip; the image sweep finds the tissue 40-90 um below it; the laser modes seed, every and off" class="diagram" src="figures/focus.png" /></p>
+<div class="admonition success">
+<p class="admonition-title">The headline method: adaptive focus on the image</p>
+<p>The method the FathomScan manuscript describes and tests is the <strong>adaptive focus during a scan</strong>
+(<a href="#during-a-scan">During a scan</a>): each field's focus is predicted from its scanned neighbors and
+checked on the image, with a full sweep (<em>learn</em>), a short confirming sweep (<em>verify</em>) or none
+(<em>trust</em>), as the recent errors allow. It is what a scan does with the window's defaults:
+<em>Refine focus on the image</em> and <em>Adaptive</em> ticked, and <em>Focus</em> at
+<em>Laser AF: first fields and recovery</em>. The laser autofocus only seeds the first fields and
+rescues a scan that has lost the plane, and the method works without it.</p>
+<p>The other settings on this page (the laser at every field, <em>Refine focus on the image</em> or
+<em>Adaptive</em> off) are the conventional ways of focusing, kept for comparison and special cases.
+The <strong>Auto focus</strong> button is a set-up step before a scan, not the scan's focusing.</p>
+</div>
 <p>FathomScan has two ways of finding focus, and they answer different questions.</p>
 <p><strong>The laser (Zaber HL04) finds the glass.</strong> Per
 <a href="https://www.zaber.com/articles/autofocus">Zaber's own description</a> it measures "the position of
@@ -1654,7 +1667,7 @@ on the specimen with the objective and press <strong>Here + 300 um</strong>. It 
 focus travel), and set it for the 10× and 20×.</p>
 <h2 id="during-a-scan">During a scan<a class="headerlink" href="#during-a-scan" title="Permanent link">&para;</a></h2>
 <p><img alt="Refine focus on the image: sweep, steps, focus exposure, focus channel, adaptive, trust tolerance" class="screenshot" src="shots/focus.png" style="width:507px" /></p>
-<p>Each field's focus is <strong>predicted from its scanned neighbors</strong> — a section is flat to a few
+<p>This is FathomScan's headline method. Each field's focus is <strong>predicted from its scanned neighbors</strong> — a section is flat to a few
 micrometers over a field or two — and then checked on the image, with as little sweeping as the
 evidence allows:</p>
 <table>
@@ -1709,7 +1722,7 @@ sweep's range is never changed. At 5× and below everything is exactly as set. T
 </thead>
 <tbody>
 <tr>
-<td><strong>Laser AF: first fields and recovery</strong> (the default)</td>
+<td><strong>Laser AF: first fields and recovery</strong> (the default; the headline method)</td>
 <td>only to seed the scan when image sweeps at the first field and then the grid's middle field both find nothing to focus on, and to rescue a scan that has lost the plane</td>
 </tr>
 <tr>

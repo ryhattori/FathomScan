@@ -41,6 +41,23 @@ projections to that box - one hemisphere, or the slices around an injection - an
 *Names* writes the
 regions' acronyms over every view.
 
+## Regions colored by a measure
+
+![The 3D tab colored by a measure: labeled % in 568, dark to bright, in the coronal, sagittal and horizontal views, with the measure's list, its color scale, Measure again and Plots and summary under Atlas](shots/brain3d_measure.png){ .screenshot }
+
+*Draw* > *By a measure* colors every region by what was measured in it over the whole series, as set
+under *Measurement options*: cells or positive cells per mm², the share positive, labeled %, a mean
+intensity, an area or a volume. The list under *Draw* chooses the measure. The colors run from dark
+to bright (viridis), from the 2nd to the 98th percentile of the regions' values, and the scale under the
+list gives the two ends. A region not measured is gray. Hovering gives the region's value. The regions
+are as measured: at a coarser level of the atlas, a region's subregions take its color. *Measure
+again* measures anew after the options or a placement change. The numbers are those of
+[Plots and summary](atlas.md#plots-and-summary), with both hemispheres together.
+
+*Plots and summary…* under *Atlas* opens the same plots and summary table as the button in step
+3, in a Plots tab beside this one. Numbers already measured here are used as they are; otherwise the
+sections are measured first.
+
 ## 3D
 
 The fourth view draws the rebuilt brain on the graphics card: each voxel as opaque as it is

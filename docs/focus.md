@@ -2,6 +2,19 @@
 
 ![The laser locks on the top of the coverslip; the image sweep finds the tissue 40-90 um below it; the laser modes seed, every and off](figures/focus.png){ .diagram }
 
+!!! success "The headline method: adaptive focus on the image"
+    The method the FathomScan manuscript describes and tests is the **adaptive focus during a scan**
+    ([During a scan](#during-a-scan)): each field's focus is predicted from its scanned neighbors and
+    checked on the image, with a full sweep (*learn*), a short confirming sweep (*verify*) or none
+    (*trust*), as the recent errors allow. It is what a scan does with the window's defaults:
+    *Refine focus on the image* and *Adaptive* ticked, and *Focus* at
+    *Laser AF: first fields and recovery*. The laser autofocus only seeds the first fields and
+    rescues a scan that has lost the plane, and the method works without it.
+
+    The other settings on this page (the laser at every field, *Refine focus on the image* or
+    *Adaptive* off) are the conventional ways of focusing, kept for comparison and special cases.
+    The **Auto focus** button is a set-up step before a scan, not the scan's focusing.
+
 FathomScan has two ways of finding focus, and they answer different questions.
 
 **The laser (Zaber HL04) finds the glass.** Per
@@ -68,7 +81,7 @@ focus travel), and set it for the 10× and 20×.
 
 ![Refine focus on the image: sweep, steps, focus exposure, focus channel, adaptive, trust tolerance](shots/focus.png){ .screenshot style="width:507px" }
 
-Each field's focus is **predicted from its scanned neighbors** — a section is flat to a few
+This is FathomScan's headline method. Each field's focus is **predicted from its scanned neighbors** — a section is flat to a few
 micrometers over a field or two — and then checked on the image, with as little sweeping as the
 evidence allows:
 
@@ -101,7 +114,7 @@ sweep's range is never changed. At 5× and below everything is exactly as set. T
 
 | setting | the laser is used |
 |---|---|
-| **Laser AF: first fields and recovery** (the default) | only to seed the scan when image sweeps at the first field and then the grid's middle field both find nothing to focus on, and to rescue a scan that has lost the plane |
+| **Laser AF: first fields and recovery** (the default; the headline method) | only to seed the scan when image sweeps at the first field and then the grid's middle field both find nothing to focus on, and to rescue a scan that has lost the plane |
 | **Laser AF: every field** | before every field: the conventional arrangement, slower, and the only choice with *Refine focus on the image* off |
 | **Laser AF: off** | not at all; focus comes from the image alone |
 
