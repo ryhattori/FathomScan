@@ -17,8 +17,9 @@ all of it.
 
 <div class="docs-steps">
 <a class="docs-step" href="installation.html"><span class="n">1</span><span class="t">Install</span><span class="d">The hardware, the vendor software and the Python environment</span></a>
-<a class="docs-step" href="scan.html"><span class="n">2</span><span class="t">Scan a slide</span><span class="d">Connect, look, find the tissue, choose the channels, start</span></a>
-<a class="docs-step" href="atlas.html"><span class="n">3</span><span class="t">Register brain sections</span><span class="d">Sections placed in the atlas, measured, rebuilt in 3D</span></a>
+<a class="docs-step" href="atlas.html#mounting-the-sections"><span class="n">2</span><span class="t">Mount the sections</span><span class="d">In the order they were cut, by rows or by columns, at any angle</span></a>
+<a class="docs-step" href="scan.html"><span class="n">3</span><span class="t">Scan a slide</span><span class="d">Connect, look, find the tissue, choose the channels, start</span></a>
+<a class="docs-step" href="atlas.html"><span class="n">4</span><span class="t">Register brain sections</span><span class="d">Sections placed in the atlas, measured, rebuilt in 3D</span></a>
 </div>
 
 ![A whole stitched slide of twelve coronal mouse brain sections, three fluorescence channels merged](examples/slide.jpg){ .screenshot }

@@ -221,7 +221,7 @@ img.cast { display: block; margin: 0.5rem auto 1rem; max-width: 100%; height: au
 /* Home page: the three first steps, as a numbered strip. */
 .docs-steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.8rem;
   margin: 0.4rem 0 1.6rem;
 }
@@ -266,6 +266,12 @@ img.cast { display: block; margin: 0.5rem auto 1rem; max-width: 100%; height: au
 .docs-step .d {
   font-size: 0.68rem;
   color: var(--md-default-fg-color--light);
+}
+
+@media (max-width: 1200px) {
+  .docs-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 720px) {
