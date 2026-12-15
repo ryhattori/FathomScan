@@ -43,8 +43,8 @@ afterwards.
 - **Checked against ground truth.** Focus was scored against z-stacks of the same fields and stitching
   against an extra frame taken on every seam, references that do not depend on FathomScan. In those
   tests it focused more accurately than focus maps and than sweeping every field, and placed
-  neighboring fields more accurately than offline stitching tools given the same tiles (manuscript
-  in preparation; see [Citation](#citation)).
+  neighboring fields more accurately than offline stitching tools given the same tiles ([preprint](https://www.biorxiv.org/content/10.64898/2026.12.12.773439v1);
+  see [Citation](#citation)).
 - **One click from slides to a measured 3D brain.** It finds the tissue on the slides, scans it, and
   hands the stitched slides to [DEPTH](https://github.com/ryhattori/DEPTH), which registers every
   section to the atlas, including torn sections and sections in pieces. No area is drawn and nothing
@@ -217,5 +217,7 @@ Commun.* 10, 5067 (2019), and for the CCFv3 and the bulb's front Wang et al.,
 
 ## Citation
 
-Hattori R. *From slides to atlas in minutes: adaptive slide scanning and damage-robust 3D brain
-registration* (in preparation).
+Zamudio F\*, Lekah E\*, Sohn K\*, Amrein Almira A\*, Hattori R. From slides to atlas in minutes: adaptive slide scanning and damage-robust 3D brain registration. *bioRxiv* (2026).
+[doi:10.64898/2026.12.12.773439](https://www.biorxiv.org/content/10.64898/2026.12.12.773439v1)
+
+\* These authors contributed equally.

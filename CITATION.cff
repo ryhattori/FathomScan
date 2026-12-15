@@ -18,9 +18,21 @@ abstract: >-
   slide while the scan runs, and hands brain sections to DEPTH for registration
   to a 3D atlas.
 preferred-citation:
-  type: unpublished
+  type: article
   title: "From slides to atlas in minutes: adaptive slide scanning and damage-robust 3D brain registration"
   authors:
+    - given-names: Frank
+      family-names: Zamudio
+    - given-names: Elizabeth
+      family-names: Lekah
+    - given-names: Kuenbae
+      family-names: Sohn
+    - given-names: Adriana
+      family-names: Amrein Almira
     - given-names: Ryoma
       family-names: Hattori
-  notes: "Manuscript in preparation"
+  journal: "bioRxiv"
+  year: 2026
+  doi: "10.64898/2026.12.12.773439"
+  url: "https://www.biorxiv.org/content/10.64898/2026.12.12.773439v1"
+  notes: "Frank Zamudio, Elizabeth Lekah, Kuenbae Sohn and Adriana Amrein Almira contributed equally."
