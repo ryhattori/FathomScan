@@ -101,7 +101,7 @@ The area to scan is set in one of two ways:
 The [manual](docs/MANUAL.md) goes through every step with screenshots.
 
 <img src="docs/shots/atlas.png" width="100%"
-     alt="The atlas window: the slides of a series, one slide with its numbered sections, and one section with the atlas's region outlines over it.">
+     alt="The atlas window: the slides and sections on the left, a section with the atlas's region outlines over it in the middle, and the three steps of the work on the right.">
 
 <img src="docs/shots/atlas3d.png" width="100%"
      alt="The 3D explorer: a section with the atlas's outlines, slices through the rebuilt brain, and the brain in 3D.">

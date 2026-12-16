@@ -6,7 +6,7 @@ lets you correct every placement by hand, writes region areas, intensities and c
 section, region and hemisphere (and for the whole series), and rebuilds the brain from its sections
 in the atlas's space, to explore in coronal, sagittal and horizontal views and in 3D.
 
-![The atlas window: the slides of the series, one slide with its numbered sections, one section with the atlas's region outlines over it and a region picked out, and its place in the atlas](shots/atlas.png){ .screenshot }
+![The atlas window: the slides and sections on the left, a section with the atlas's region outlines over it in the middle, and the three steps of the work on the right](shots/atlas.png){ .screenshot }
 
 <a id="mounting-the-sections"></a>
 

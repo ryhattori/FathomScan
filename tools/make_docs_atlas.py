@@ -9,6 +9,7 @@ stood upright first), then the face-down ones turned over - or as a saved regist
 region picked out and the one under a point named, and saves docs/shots/atlas.png. Then rebuilds the
 brain from the sections and opens it in the 3D explorer, the region (--region, default CA) found by name
 and the regions' names drawn, and saves docs/shots/atlas3d.png. NOTE: the atlas3d.png in the manual is the 3D explorer panel of the paper, kept by hand - do not commit this one over it.
+Likewise the atlas.png in the manual is DEPTH's (DEPTH/docs/shots/atlas.png, from its tools/make_docs_shots.py), copied here - do not commit this one over it either.
 
 The windows work in a scratch folder holding hard links to the stitched images (copies where a link
 cannot be made), so nothing is written into the scan's folder. As in make_docs_shots.py: the real
