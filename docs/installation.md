@@ -24,11 +24,6 @@ FathomScan reads most of what it needs from the devices, so other versions of th
 | objectives | other magnifications | calibrate each lens once (see [Changing objective](focus.md#changing-objective)) |
 | laser autofocus | none | optional: focus then comes from the image alone |
 
-These would need changes to FathomScan: a stage, focus or illuminator that is not a Zaber
-microscope; a camera that Spinnaker does not drive, or a color camera; a laser autofocus other than
-the HL04; and a focus drive mounted the other way round (FathomScan takes a larger focus position as
-nearer the slide).
-
 ### The computer
 
 **The computer is not the expensive part.** FathomScan is developed and run on a low-cost mini PC:
