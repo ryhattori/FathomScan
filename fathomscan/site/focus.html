@@ -1739,6 +1739,12 @@ sweep's range is never changed. At 5× and below everything is exactly as set. T
 than predicting it as "this field's laser lock plus the neighbors' offset from theirs": routing
 the prediction through the coverslip adds noise, because the glass-to-tissue gap is exactly what
 varies.</p>
+<p><strong>Extra settle</strong>, just under <em>Focus</em>, is a pause at every field before its first frame. FathomScan
+waits until the stage is on the field's position and then a fixed 50 ms for the image to stop
+ringing; <em>Extra settle</em> (25 ms by default) is added to that. The default suits the stage FathomScan
+was developed on. If fields come out soft or doubled along the direction the stage moves, the
+stage is still ringing: raise <em>Extra settle</em> in steps of 25 ms until they are sharp. Lowering it
+saves a little time per field, but never takes the wait below the fixed 50 ms.</p>
 <p><strong>Without an HL04</strong>, FathomScan says so once in the log and focuses from the image for the whole
 run: no errors, no failed fields. A scan that drifts out of range recovers more slowly without
 the laser, and <em>Auto focus</em> reports that no autofocus is connected.</p>

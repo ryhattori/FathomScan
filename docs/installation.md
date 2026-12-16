@@ -11,6 +11,26 @@ FathomScan was developed and tested on the following hardware:
 - optionally a **Zaber HL04** laser autofocus, and a **Zaber X-JOY3** joystick, which drives the
   stage and the filter turret directly and is worth having
 
+### What can differ
+
+FathomScan reads most of what it needs from the devices, so other versions of these parts work:
+
+| part | other versions | what to check |
+|---|---|---|
+| slide holder | any number of slides (4 or 8 slots, for example) | save each coverslip once as part of the slide holder; one *Slots* button per coverslip |
+| XY stage | other Zaber Nucleus stage options, faster or slower motors | if fields are soft along the direction of travel, raise *Extra settle* (see [During a scan](focus.md#during-a-scan)) |
+| camera | other monochrome Spinnaker cameras, USB 3 or GigE | check *Sensor pixel* against the camera's data sheet: it is filled in for known Blackfly S models and otherwise stays at 3.45 µm |
+| LED illuminator, filter turret | other channels and filter counts | each LED's wavelength and the number of filters are read from the devices |
+| objectives | other magnifications | calibrate each lens once (see [Changing objective](focus.md#changing-objective)) |
+| laser autofocus | none | optional: focus then comes from the image alone |
+
+These would need changes to FathomScan: a stage, focus or illuminator that is not a Zaber
+microscope; a camera that Spinnaker does not drive, or a color camera; a laser autofocus other than
+the HL04; and a focus drive mounted the other way round (FathomScan takes a larger focus position as
+nearer the slide).
+
+### The computer
+
 **The computer is not the expensive part.** FathomScan is developed and run on a low-cost mini PC:
 
 | | developed and run on |

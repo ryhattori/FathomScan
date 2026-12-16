@@ -558,6 +558,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Hardware">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-can-differ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What can differ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The computer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1510,6 +1538,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Hardware">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-can-differ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What can differ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The computer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1657,6 +1713,54 @@
 <li>optionally a <strong>Zaber HL04</strong> laser autofocus, and a <strong>Zaber X-JOY3</strong> joystick, which drives the
   stage and the filter turret directly and is worth having</li>
 </ul>
+<h3 id="what-can-differ">What can differ<a class="headerlink" href="#what-can-differ" title="Permanent link">&para;</a></h3>
+<p>FathomScan reads most of what it needs from the devices, so other versions of these parts work:</p>
+<table>
+<thead>
+<tr>
+<th>part</th>
+<th>other versions</th>
+<th>what to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>slide holder</td>
+<td>any number of slides (4 or 8 slots, for example)</td>
+<td>save each coverslip once as part of the slide holder; one <em>Slots</em> button per coverslip</td>
+</tr>
+<tr>
+<td>XY stage</td>
+<td>other Zaber Nucleus stage options, faster or slower motors</td>
+<td>if fields are soft along the direction of travel, raise <em>Extra settle</em> (see <a href="focus.html#during-a-scan">During a scan</a>)</td>
+</tr>
+<tr>
+<td>camera</td>
+<td>other monochrome Spinnaker cameras, USB 3 or GigE</td>
+<td>check <em>Sensor pixel</em> against the camera's data sheet: it is filled in for known Blackfly S models and otherwise stays at 3.45 µm</td>
+</tr>
+<tr>
+<td>LED illuminator, filter turret</td>
+<td>other channels and filter counts</td>
+<td>each LED's wavelength and the number of filters are read from the devices</td>
+</tr>
+<tr>
+<td>objectives</td>
+<td>other magnifications</td>
+<td>calibrate each lens once (see <a href="focus.html#changing-objective">Changing objective</a>)</td>
+</tr>
+<tr>
+<td>laser autofocus</td>
+<td>none</td>
+<td>optional: focus then comes from the image alone</td>
+</tr>
+</tbody>
+</table>
+<p>These would need changes to FathomScan: a stage, focus or illuminator that is not a Zaber
+microscope; a camera that Spinnaker does not drive, or a color camera; a laser autofocus other than
+the HL04; and a focus drive mounted the other way round (FathomScan takes a larger focus position as
+nearer the slide).</p>
+<h3 id="the-computer">The computer<a class="headerlink" href="#the-computer" title="Permanent link">&para;</a></h3>
 <p><strong>The computer is not the expensive part.</strong> FathomScan is developed and run on a low-cost mini PC:</p>
 <table>
 <thead>

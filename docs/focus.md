@@ -123,6 +123,13 @@ than predicting it as "this field's laser lock plus the neighbors' offset from t
 the prediction through the coverslip adds noise, because the glass-to-tissue gap is exactly what
 varies.
 
+**Extra settle**, just under *Focus*, is a pause at every field before its first frame. FathomScan
+waits until the stage is on the field's position and then a fixed 50 ms for the image to stop
+ringing; *Extra settle* (25 ms by default) is added to that. The default suits the stage FathomScan
+was developed on. If fields come out soft or doubled along the direction the stage moves, the
+stage is still ringing: raise *Extra settle* in steps of 25 ms until they are sharp. Lowering it
+saves a little time per field, but never takes the wait below the fixed 50 ms.
+
 **Without an HL04**, FathomScan says so once in the log and focuses from the image for the whole
 run: no errors, no failed fields. A scan that drifts out of range recovers more slowly without
 the laser, and *Auto focus* reports that no autofocus is connected.

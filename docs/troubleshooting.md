@@ -38,6 +38,10 @@ A sweep whose peak landed at its edge is noted in the scan's records
 (*peak at the edge of the sweep - consider a wider span*); a wider *Sweep* fixes it. Choose a
 bright, structured *Focus channel*.
 
+Fields soft or doubled **along the direction the stage moves**, while focus is right, mean the stage
+was still ringing when the frame was taken: raise *Extra settle* (under *Focus*) in steps of 25 ms.
+See *Extra settle* under [During a scan](focus.md#during-a-scan).
+
 ## The image is saturated
 
 The readout reports the percentage of clipped pixels, and the live
