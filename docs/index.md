@@ -110,7 +110,7 @@ all of it.
 
 ## Citation
 
-If you use FathomScan in work you publish, please cite:
+If you use FathomScan in your research, please cite the following paper:
 
 Zamudio F\*, Lekah E\*, Sohn K\*, Amrein Almira A\*, Hattori R. From slides to atlas in minutes: adaptive slide scanning and damage-robust 3D brain registration. *bioRxiv* (2026).
 [doi:10.64898/2026.12.12.773439](https://www.biorxiv.org/content/10.64898/2026.12.12.773439v1)
