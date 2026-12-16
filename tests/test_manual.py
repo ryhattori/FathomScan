@@ -55,7 +55,7 @@ check("every page is in the navigation, once", sorted(nav) == sorted(set(pages) 
 listed = re.findall(r"\]\((\w+)\.md\)", pages["MANUAL"])
 check("docs/MANUAL.md lists the same pages, for readers on GitHub",
       sorted(listed) == sorted(set(nav) - {"index"}), str(sorted(set(listed) ^ (set(nav) - {"index"}))))
-check("the front page, eighteen topics and the page about building them", len(nav) == 20, str(len(nav)))
+check("the front page and eighteen topics", len(nav) == 19, str(len(nav)))
 heads = {name: {gh_slug(h) for h in re.findall(r"^#+ (.+)$", text, re.M)} for name, text in pages.items()}
 bad = []
 for name, text in pages.items():

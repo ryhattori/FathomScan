@@ -73,7 +73,6 @@ nav:
       - Troubleshooting: troubleshooting.md
       - Settings and files: files.md
       - For developers: developers.md
-      - Building these docs: building_docs.md
 
 plugins:
   - search

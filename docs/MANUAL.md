@@ -33,4 +33,3 @@ as files. The one-page overview is the [README](../README.md).
 - [Troubleshooting](troubleshooting.md)
 - [Settings and files](files.md)
 - [For developers](developers.md)
-- [Building these docs](building_docs.md)
