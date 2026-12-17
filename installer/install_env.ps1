@@ -54,8 +54,13 @@ try {
     $wheels = @(Get-ChildItem (Join-Path $setup "*.whl") | ForEach-Object { $_.FullName })
     Step $name { & $uv pip install --python $python --no-deps @wheels }
     if ($PySpin) {
-        # the camera's Python package, from Teledyne FLIR's download; its numpy kept at the pinned version
-        Step "PySpin (the camera's Python package)" { & $uv pip install --python $python $PySpin --constraint $requirements }
+        # the camera's Python package, from Teledyne FLIR's download; its numpy kept at the pinned version. The
+        # constraint file named from its own folder: uv splits --constraint's value at spaces (as it does
+        # UV_CONSTRAINT), so "C:\Users\Jane Doe\...\requirements.txt" became "C:\Users\Jane" (17 Dec 2026)
+        Step "PySpin (the camera's Python package)" {
+            Push-Location $setup
+            try { & $uv pip install --python $python $PySpin --constraint "requirements.txt" } finally { Pop-Location }
+        }
     }
     # A current C++ runtime beside python.exe, where Windows looks before a package's own folders (a conda
     # environment has one there too): MS OpenMP (vcomp140.dll), which Windows has only with the Visual C++
