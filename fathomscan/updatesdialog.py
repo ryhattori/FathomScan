@@ -2,8 +2,8 @@
 
 The button reads "Updates"; once a day, when the program starts, it looks for a newer version in the background
 and reads "Update available" when there is one. A click shows what is installed and what is new, and offers
-"Update and restart": the program closes, the update runs in a console window of its own, and the program
-starts again. Both programs keep this file to the letter.
+"Update and restart": the program closes, the update runs in a window of its own (updates.launch), and the program
+starts again. The window draws itself in its own colors (STYLE), whichever program shows it.
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from typing import Callable, Optional
 
 from PySide6.QtCore import QSettings, Qt, QThread, Signal
 from PySide6.QtWidgets import (
-    QApplication, QDialog, QDialogButtonBox, QLabel, QMessageBox, QPushButton, QVBoxLayout, QWidget,
+    QApplication, QDialog, QFrame, QHBoxLayout, QLabel, QMessageBox, QPushButton, QScrollArea, QSizePolicy, QVBoxLayout, QWidget,
 )
 
 from . import updates
@@ -72,40 +72,183 @@ def describe(states) -> str:
     return "".join(parts)
 
 
+#: the window's own look (dark, like the programs'): cards per program, a badge for its state, the update button blue
+STYLE = """
+QDialog#updatesDialog { background: #16191d; color: #e6edf3; }
+QLabel { color: #e6edf3; background: transparent; }
+QLabel#updTitle { font-size: 18px; font-weight: 600; }
+QLabel#updSub, QLabel#updDim { color: #8b949e; }
+QFrame#updCard { background: #1b1f24; border: 1px solid #30363d; border-radius: 8px; }
+QLabel#updName { font-size: 14px; font-weight: 600; }
+QLabel#updBadge { border-radius: 9px; padding: 2px 10px; font-weight: 600; }
+QLabel#updBadge[kind="news"] { background: #1f3a5c; color: #79b8ff; }
+QLabel#updBadge[kind="ok"] { background: #1c3324; color: #3fb950; }
+QLabel#updBadge[kind="warn"] { background: #3a2e14; color: #d29922; }
+QLabel#updBadge[kind="busy"] { background: #262c33; color: #8b949e; }
+QScrollArea, QScrollArea > QWidget > QWidget { background: transparent; border: none; }
+QPushButton { background: #21262d; border: 1px solid #3d444d; border-radius: 6px; padding: 7px 16px; color: #e6edf3; }
+QPushButton:hover:!disabled { background: #2b3138; border-color: #4a9eff; }
+QPushButton:disabled { color: #596270; background: #1b1f24; border-color: #30363d; }
+QPushButton#updInstall { background: #4a9eff; border-color: #4a9eff; color: #0d1117; font-weight: 600; }
+QPushButton#updInstall:hover:!disabled { background: #5fb0ff; }
+QPushButton#updInstall:disabled { background: #26333f; border-color: #30363d; color: #596270; }
+"""
+
+
+def _sentence(text: str) -> str:
+    return (text[:1].upper() + text[1:]).rstrip(".") + "." if text else ""
+
+
+def _card(s) -> QFrame:
+    """One program: its name and version, how it was installed, a badge for its state, and what is new."""
+    card = QFrame()
+    card.setObjectName("updCard")
+    v = QVBoxLayout(card)
+    v.setContentsMargins(16, 12, 16, 14)
+    v.setSpacing(6)
+    top = QHBoxLayout()
+    name = QLabel(s.program.name)
+    name.setObjectName("updName")
+    have = " ".join(x for x in (s.version, f"({s.commit[:7]})" if s.commit else "") if x)
+    ver = QLabel(have)
+    ver.setObjectName("updDim")
+    if s.update:
+        n = s.behind or len(s.news)
+        kind, badge = "news", (f"{n} new change{'s' if n != 1 else ''}" if n else "Update available")
+    elif s.note:
+        kind, badge = "warn", "Not checked"
+    else:
+        kind, badge = "ok", "Up to date"
+    pill = QLabel(badge)
+    pill.setObjectName("updBadge")
+    pill.setProperty("kind", kind)
+    pill.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
+    top.addWidget(name)
+    top.addWidget(ver)
+    top.addStretch(1)
+    top.addWidget(pill)
+    v.addLayout(top)
+    how = {"git": "A clone, updated with git", "package": "Installed with pip"}.get(s.source, "")
+    if how:
+        h = QLabel(how)
+        h.setObjectName("updDim")
+        v.addWidget(h)
+    if s.update and s.news:
+        shown = s.news[:12]
+        more = max(s.behind, len(s.news)) - len(shown)
+        items = "".join(f"<li style='margin-bottom:3px'>{html.escape(x)}</li>" for x in shown)
+        if more > 0:
+            items += f"<li style='color:#8b949e'>... and {more} more</li>"
+        news = QLabel(f"<div style='color:#8b949e; margin-top:4px'>What's new</div>"
+                      f"<ul style='margin-left:-20px; margin-top:4px'>{items}</ul>")
+        news.setTextFormat(Qt.RichText)
+        news.setWordWrap(True)
+        news.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        v.addWidget(news)
+    note = s.note if (s.note and (not s.update or not s.can_update)) else ""
+    if note:
+        t = QLabel(_sentence(note))
+        t.setObjectName("updDim")
+        t.setWordWrap(True)
+        t.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        v.addWidget(t)
+    return card
+
+
 class UpdatesDialog(QDialog):
     def __init__(self, button: "UpdatesButton") -> None:
         super().__init__(button.window())
         self.button = button
+        self.setObjectName("updatesDialog")
         self.setWindowTitle("Updates")
-        self.setMinimumWidth(520)
-        self.text = QLabel()
-        self.text.setTextFormat(Qt.RichText)
-        self.text.setWordWrap(True)
-        self.text.setTextInteractionFlags(Qt.TextSelectableByMouse)
-        self.buttons = QDialogButtonBox(QDialogButtonBox.Close)
-        self.b_check = self.buttons.addButton("Check again", QDialogButtonBox.ActionRole)
-        self.b_update = self.buttons.addButton("Update and restart", QDialogButtonBox.AcceptRole)
+        self.setStyleSheet(STYLE)
+        self.setMinimumSize(560, 380)
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(22, 20, 22, 18)
+        lay.setSpacing(14)
+        head = QHBoxLayout()
+        head.setSpacing(14)
+        icon = QLabel()
+        pm = QApplication.windowIcon().pixmap(48, 48) if not QApplication.windowIcon().isNull() else None
+        if pm is not None and not pm.isNull():
+            icon.setPixmap(pm)
+            head.addWidget(icon, 0, Qt.AlignTop)
+        words = QVBoxLayout()
+        words.setSpacing(2)
+        title = QLabel(f"{button.names[0]} updates")
+        title.setObjectName("updTitle")
+        self.sub = QLabel("")
+        self.sub.setObjectName("updSub")
+        self.sub.setWordWrap(True)
+        words.addWidget(title)
+        words.addWidget(self.sub)
+        head.addLayout(words, 1)
+        lay.addLayout(head)
+        self.cards = QVBoxLayout()
+        self.cards.setSpacing(10)
+        holder = QWidget()
+        hv = QVBoxLayout(holder)
+        hv.setContentsMargins(0, 0, 0, 0)
+        hv.addLayout(self.cards)
+        hv.addStretch(1)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setWidget(holder)
+        lay.addWidget(scroll, 1)
+        row = QHBoxLayout()
+        self.b_check = QPushButton("Check again")
+        self.b_update = QPushButton("Update and restart")
+        self.b_update.setObjectName("updInstall")
         self.b_update.setDefault(True)
+        close = QPushButton("Close")
+        row.addWidget(self.b_check)
+        row.addStretch(1)
+        row.addWidget(close)
+        row.addWidget(self.b_update)
+        lay.addLayout(row)
         self.b_check.clicked.connect(self.check)
         self.b_update.clicked.connect(self.install)
-        self.buttons.rejected.connect(self.reject)
-        lay = QVBoxLayout(self)
-        lay.addWidget(self.text)
-        lay.addWidget(self.buttons)
+        close.clicked.connect(self.reject)
+        self.text = self.sub                                    # (what describe() says, for scripts)
         button.checked.connect(self.show_states)
         if button.states is None:
             self.check()
         else:
             self.show_states(button.states)
 
+    def _clear(self) -> None:
+        while self.cards.count():
+            w = self.cards.takeAt(0).widget()
+            if w is not None:
+                w.deleteLater()
+
     def check(self) -> None:
-        self.text.setText("Checking...")
+        self.sub.setText("Checking for updates...")
         self.b_check.setEnabled(False)
         self.b_update.setEnabled(False)
+        for i in range(self.cards.count()):
+            pill = self.cards.itemAt(i).widget().findChild(QLabel, "updBadge")
+            if pill is not None:
+                pill.setText("Checking...")
+                pill.setProperty("kind", "busy")
+                pill.style().unpolish(pill)
+                pill.style().polish(pill)
         self.button.check_now()
 
     def show_states(self, states) -> None:
-        self.text.setText(describe(states))
+        self._clear()
+        for s in states:
+            self.cards.addWidget(_card(s))
+        news = [s for s in states if s.update]
+        if not states:
+            self.sub.setText("Nothing to check.")
+        elif news:
+            self.sub.setText("A newer version is ready to install. " + self.button.names[0] +
+                             " closes, updates in a window of its own, and starts again.")
+        elif any(s.note for s in states):
+            self.sub.setText("Some of it could not be checked.")
+        else:
+            self.sub.setText(f"Checked {time.strftime('%H:%M')}: everything is up to date.")
         self.b_check.setEnabled(True)
         self.b_update.setEnabled(any(s.can_update for s in states))
 
@@ -176,7 +319,12 @@ class UpdatesButton(QPushButton):
         UpdatesDialog(self).exec()
 
     def restart_command(self) -> list:
-        return [updates.python(), "-m", updates.PROGRAMS[self.names[0]].start]
+        """The program started again after its update, windowless (pythonw.exe): with python.exe each of its worker
+        processes opened a console window (17 Dec 2026)."""
+        exe = updates.python()
+        windowless = os.path.join(os.path.dirname(exe), "pythonw.exe")
+        return [windowless if os.name == "nt" and os.path.isfile(windowless) else exe, "-m",
+                updates.PROGRAMS[self.names[0]].start]
 
     def install(self) -> bool:
         """Close the program, update, start again. False when nothing was started."""

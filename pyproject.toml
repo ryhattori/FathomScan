@@ -70,7 +70,7 @@ packages = ["fathomscan"]
 
 [tool.setuptools.package-data]
 # site/: the manual as a built website, which Help > User manual opens (fathomscan/manual.py)
-fathomscan = ["assets/*", "site/**/*", "site/.sources"]
+fathomscan = ["assets/*", "assets/updater/*", "site/**/*", "site/.sources"]
 
 [tool.ruff]
 line-length = 88

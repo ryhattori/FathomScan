@@ -132,7 +132,7 @@ the port.
 
 The **Updates** button looks for a newer version on GitHub when FathomScan starts (at most once a day, in the
 background) and reads **Update available** when there is one. Click it to see what is installed and what
-is new, and press **Update and restart**: FathomScan closes, the update runs in a console window of its own,
+is new, and press **Update and restart**: FathomScan closes, the update runs in a window of its own,
 and FathomScan starts again. *Check again* looks at once.
 
 How it updates follows how it was installed: a copy installed with pip from the repository's address is

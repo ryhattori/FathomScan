@@ -8,13 +8,14 @@ How a copy updates depends on how it was installed:
 - "package" (installed with pip from the repository's address, or by the Windows installer): the newest commit on
   GitHub's main branch is compared with the commit installed (PEP 610's direct_url.json, or the commit the
   installer's build stamped into the package, _build_info.py), and the update is
-  `pip install --upgrade "<name>[extras] @ git+https://github.com/<repository>.git"`, with the extras installed now;
+  `pip install --upgrade "<name>[extras] @ git+https://github.com/<repository>.git"`, with the extras installed now,
+  then the same with `--force-reinstall --no-deps` (an upgrade leaves a copy of the same version number alone);
   a copy not installed with git (the Windows installer's) takes GitHub's archive of the new commit instead,
   `pip install --upgrade "<name>[extras] @ https://github.com/<repository>/archive/<commit>.zip"`, which needs no
   git on the PC (pip records that address, so the next check knows the commit).
 - anything else is reported only.
 
-The update itself runs once the program has closed, in a console window of its own (launch), and starts the
+The update itself runs once the program has closed, in a window of its own (launch), and starts the
 program again. Both programs keep this file to the letter (FathomScan updates DEPTH with itself).
 """
 from __future__ import annotations
@@ -292,7 +293,11 @@ def steps(states) -> list:
             out.append(["git", "-C", str(s.root), "pull", "--ff-only"])
         elif s.source == "package":
             git_ok = from_git(s.program) and shutil.which("git")
-            out.append([python(), "-m", "pip", "install", "--upgrade", requirement(s.program, "" if git_ok else s.latest)])
+            req = requirement(s.program, "" if git_ok else s.latest)
+            out.append([python(), "-m", "pip", "install", "--upgrade", req])
+            # and the program itself put in again: pip's upgrade leaves a copy of the same version number as it is,
+            # whatever its commit, so commits between versions never arrived (17 Dec 2026)
+            out.append([python(), "-m", "pip", "install", "--force-reinstall", "--no-deps", req])
     return out
 
 
@@ -364,9 +369,31 @@ def helper_script(commands: list, restart: list, name: str, wait_pid: Optional[i
     return _HELPER.format(pid=wait_pid, name=name, steps=commands, restart=restart)
 
 
+#: The update's window on Windows (Windows Forms, run by PowerShell): the step, a progress bar and the log on demand.
+UPDATER_WINDOW = Path(__file__).resolve().parent / "assets" / "updater" / "update.ps1"
+
+
 def launch(commands: list, restart: list, name: str, wait_pid: Optional[int] = None) -> subprocess.Popen:
-    """Start the update in a console window of its own; it waits for wait_pid (this program) to close first."""
+    """Start the update; it waits for wait_pid (this program) to close first. On Windows in a window of its own
+    (UPDATER_WINDOW: no console), elsewhere - or without it - in a console window."""
     folder = Path(tempfile.mkdtemp(prefix="update_"))
+    if os.name == "nt" and UPDATER_WINDOW.is_file():
+        assets = UPDATER_WINDOW.parent.parent
+        script = folder / "update.ps1"
+        script.write_text(UPDATER_WINDOW.read_text(encoding="utf-8-sig"), encoding="utf-8-sig")   # a BOM: PowerShell 5.1
+        for pattern, dst in (("*.ico", "icon.ico"), ("*-256.png", "icon.png")):   # this program's own icon
+            found = sorted(assets.glob(pattern))
+            if found:
+                shutil.copyfile(found[0], folder / dst)
+        logs = Path(os.environ.get("LOCALAPPDATA") or tempfile.gettempdir()) / name / "logs"
+        logs.mkdir(parents=True, exist_ok=True)
+        (folder / "spec.json").write_text(json.dumps({
+            "name": name, "wait_pid": wait_pid or 0, "steps": [list(map(str, c)) for c in commands],
+            "restart": list(map(str, restart or [])), "log": str(logs / "update.log")}), encoding="utf-8")
+        flags = 0x08000000 | 0x00000200                                               # no window, own group
+        return subprocess.Popen(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script),
+                                 "-Spec", str(folder / "spec.json")], cwd=str(folder), creationflags=flags,
+                                close_fds=True)
     script = folder / "update.py"
     script.write_text(helper_script(commands, restart, name, wait_pid), encoding="utf-8")
     flags = 0x00000010 if os.name == "nt" else 0                                       # a new console

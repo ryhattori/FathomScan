@@ -126,12 +126,15 @@ check("a newer commit: an update, with what is new", s.update and s.can_update a
       and s.news == ["newest", "older"], str(s))
 cmds = updates.steps([s])
 check("the update is pip's upgrade from the repository, with the extras installed now",
-      len(cmds) == 1 and cmds[0][1:5] == ["-m", "pip", "install", "--upgrade"]
+      len(cmds) == 2 and cmds[0][1:5] == ["-m", "pip", "install", "--upgrade"]
       and cmds[0][5] == "demo-dist[atlas,gui] @ git+https://github.com/someone/demo.git", str(cmds))
+check("then the program put in again, its dependencies left as they are (the same version number is not upgraded)",
+      cmds[1][1:6] == ["-m", "pip", "install", "--force-reinstall", "--no-deps"] and cmds[1][6] == cmds[0][5], str(cmds))
 updates.from_git = lambda p: False if p is prog else real_from_git(p)
 cmds = updates.steps([updates.check(prog)])
 check("installed without git (the Windows installer): GitHub's archive of the new commit, no extra named by address",
-      len(cmds) == 1 and cmds[0][5] == f"demo-dist[gui] @ https://github.com/someone/demo/archive/{'b' * 40}.zip", str(cmds))
+      len(cmds) == 2 and cmds[0][5] == f"demo-dist[gui] @ https://github.com/someone/demo/archive/{'b' * 40}.zip"
+      and cmds[1][6] == cmds[0][5], str(cmds))
 updates.from_git = lambda p: True if p is prog else real_from_git(p)
 del ANSWERS["/repos/someone/demo/commits/main"]
 s = updates.check(prog)
