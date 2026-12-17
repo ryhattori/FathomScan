@@ -63,9 +63,16 @@ no Python, conda or Git: it sets up its own Python in `%LOCALAPPDATA%\Programs\F
 and, if you like, the desktop.
 
 One page asks for the PySpin wheel (it finds one in Downloads by itself) and installs it into FathomScan's Python.
-Left empty, FathomScan starts without the camera; run the installer again with the wheel to add it. Windows may
-warn about an unknown publisher: **More info > Run anyway**. The **Updates** button installs newer versions of
-FathomScan and DEPTH; uninstall from Settings > Apps (scans, settings and calibration stay).
+Left empty, FathomScan starts without the camera; run the installer again with the wheel to add it. The
+**Updates** button installs newer versions of FathomScan and DEPTH; uninstall from Settings > Apps (scans, settings
+and calibration stay).
+
+The installer is not signed with a code-signing certificate, so Windows and your browser treat it with caution:
+
+- **The browser may hold the download.** Chrome and Edge keep a program that few people have downloaded under a
+  name like `Unconfirmed 123456.crdownload` until you confirm it. Open the downloads list (**Ctrl+J**) and choose
+  **Keep**, then **Keep anyway**; the file then gets its own name.
+- **Windows may warn about an unknown publisher** when you run it: **More info > Run anyway**.
 
 ## Python environment
 

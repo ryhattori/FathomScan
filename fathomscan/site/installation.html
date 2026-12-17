@@ -1797,9 +1797,16 @@ no Python, conda or Git: it sets up its own Python in <code>%LOCALAPPDATA%\Progr
 1 GB, so keep the computer online), with DEPTH for the atlas registration, and adds FathomScan to the Start menu
 and, if you like, the desktop.</p>
 <p>One page asks for the PySpin wheel (it finds one in Downloads by itself) and installs it into FathomScan's Python.
-Left empty, FathomScan starts without the camera; run the installer again with the wheel to add it. Windows may
-warn about an unknown publisher: <strong>More info &gt; Run anyway</strong>. The <strong>Updates</strong> button installs newer versions of
-FathomScan and DEPTH; uninstall from Settings &gt; Apps (scans, settings and calibration stay).</p>
+Left empty, FathomScan starts without the camera; run the installer again with the wheel to add it. The
+<strong>Updates</strong> button installs newer versions of FathomScan and DEPTH; uninstall from Settings &gt; Apps (scans, settings
+and calibration stay).</p>
+<p>The installer is not signed with a code-signing certificate, so Windows and your browser treat it with caution:</p>
+<ul>
+<li><strong>The browser may hold the download.</strong> Chrome and Edge keep a program that few people have downloaded under a
+  name like <code>Unconfirmed 123456.crdownload</code> until you confirm it. Open the downloads list (<strong>Ctrl+J</strong>) and choose
+  <strong>Keep</strong>, then <strong>Keep anyway</strong>; the file then gets its own name.</li>
+<li><strong>Windows may warn about an unknown publisher</strong> when you run it: <strong>More info &gt; Run anyway</strong>.</li>
+</ul>
 <h2 id="python-environment">Python environment<a class="headerlink" href="#python-environment" title="Permanent link">&para;</a></h2>
 <p>For working on FathomScan's code, or without the installer.</p>
 <p>You need <a href="https://docs.conda.io/en/latest/miniconda.html">Miniconda</a> and, to clone the repository,
