@@ -63,7 +63,10 @@ no Python, conda or Git: it sets up its own Python in `%LOCALAPPDATA%\Programs\F
 and, if you like, the desktop.
 
 One page asks for the PySpin wheel (it finds one in Downloads by itself) and installs it into FathomScan's Python.
-Left empty, FathomScan starts without the camera; run the installer again with the wheel to add it. The
+Left empty, FathomScan starts without the camera. To add it later, install the Spinnaker SDK, press
+**Install PySpin...** under Camera and choose the wheel (or its zip; one in Downloads is found by itself), then
+**Restart FathomScan**. Running the installer again with the wheel works too. If the stage does not connect, its
+message has a **Get Zaber Launcher...** button. The
 **Updates** button installs newer versions of FathomScan and DEPTH; uninstall from Settings > Apps (scans, settings
 and calibration stay).
 

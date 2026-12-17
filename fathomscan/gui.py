@@ -14,6 +14,7 @@ import logging
 import os
 import queue
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -26,8 +27,8 @@ from typing import Callable, Optional
 
 import numpy as np
 from PySide6.QtCore import (QByteArray, QEvent, QObject, QSettings, Qt, QThread,
-                            QTimer, Signal)
-from PySide6.QtGui import (QAction, QIcon, QImage, QKeySequence, QPixmap,
+                            QTimer, QUrl, Signal)
+from PySide6.QtGui import (QAction, QDesktopServices, QIcon, QImage, QKeySequence, QPixmap,
                            QShortcut)
 from PySide6.QtWidgets import (
     QAbstractScrollArea,
@@ -66,6 +67,11 @@ from .stream import BandGate, Registration, canvas_rect, planned_corners
 from .shiftcal import (measure_offsets, shift_offsets,
                        solve_profile)
 from . import flatpost
+from . import pyspin_setup
+
+#: the camera box without PySpin (the installer's PySpin page left empty): what is missing and what adds it
+NO_PYSPIN_TEXT = ("PySpin is not installed, so the camera cannot be used. Install PySpin... below adds it "
+                  "(with the Spinnaker SDK from Teledyne FLIR). Earlier scans can still be opened and stitched.")
 from . import uniformcal
 from . import findtissue
 from .stitchcheck import (measure_geometry, measure_lattice, resolve_rotation_sign,
@@ -2163,6 +2169,13 @@ class MainWindow(QMainWindow):
         self.lbl_camera.setObjectName("hint")
         self.lbl_camera.setWordWrap(True)
         sec.add_widget(self.lbl_camera)
+        # Only without PySpin (the installer's PySpin page left empty, or the SDK installed later): adds it here.
+        self.btn_pyspin = QPushButton("Install PySpin...")
+        self.btn_pyspin.setToolTip("Install the camera's Python package (PySpin, from Teledyne FLIR's Spinnaker\n"
+                                   "download) into FathomScan, then restart FathomScan to use the camera.")
+        self.btn_pyspin.clicked.connect(lambda: self._install_pyspin())
+        self.btn_pyspin.setVisible(not pyspin_setup.pyspin_installed())
+        sec.add_widget(self.btn_pyspin)
         return sec
 
     def _sec_stage(self) -> CollapsibleSection:
@@ -4688,6 +4701,45 @@ class MainWindow(QMainWindow):
     def _warn(self, title: str, text: str) -> None:
         QMessageBox.warning(self, title, text)
 
+    def _warn_stage(self, text: str) -> None:
+        """The stage did not connect: the reason, and Zaber Launcher's download page a click away (the stage is
+        reached through Launcher's message router, so a PC without Launcher cannot connect)."""
+        box = QMessageBox(QMessageBox.Warning, "Stage connection failed",
+                          f"{text}\n\nFathomScan reaches the stage through Zaber Launcher. If it is not installed, "
+                          "install it, set up the stage there, then press Connect stage again. If the stage is on "
+                          "another serial port, choose it under Stage.", parent=self)
+        get = box.addButton("Get Zaber Launcher...", QMessageBox.ActionRole)
+        box.addButton(QMessageBox.Close)
+        box.exec()
+        if box.clickedButton() is get:
+            QDesktopServices.openUrl(QUrl(pyspin_setup.LAUNCHER_PAGE))
+
+    def _install_pyspin(self, reason: str = "") -> None:
+        """The window that installs PySpin into FathomScan's Python; Restart FathomScan in it starts it again."""
+        dlg = pyspin_setup.PySpinDialog(self, restart=self._restart_program, reason=reason)
+        dlg.exec()
+        if dlg.installed:
+            self.lbl_camera.setText("PySpin is installed. Restart FathomScan to use the camera.")
+            self.btn_pyspin.setVisible(False)
+
+    def _restart_program(self) -> None:
+        """FathomScan closed (as by its window's close button, which may refuse while a scan runs) and started
+        again."""
+        why = self._busy_for_update()                # (a running scan or stitch: closing would stop it)
+        if why:
+            QMessageBox.information(self, "Restart FathomScan", f"{why}\n\nRestart FathomScan when it has finished: "
+                                    "PySpin is installed and is used from then on.")
+            return
+        if not self.close():
+            return
+        try:
+            subprocess.Popen(pyspin_setup.restart_command(), cwd=str(Path.home()),
+                             creationflags=getattr(subprocess, "DETACHED_PROCESS", 0)
+                             | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0), close_fds=True)
+        except OSError as exc:
+            log.error("FathomScan could not start again: %s", exc)
+        QApplication.instance().quit()
+
     def _set_all_sections(self, expanded: bool) -> None:
         for sec in self.sections.values():
             sec.set_expanded(expanded)
@@ -4844,7 +4896,7 @@ class MainWindow(QMainWindow):
             if quiet:
                 log.warning("stage did not connect: %s", error)
             else:
-                self._warn("Stage connection failed", str(error))
+                self._warn_stage(str(error))
             return
 
         self.lbl_devices.setText("\n".join(info.devices))
@@ -4997,7 +5049,14 @@ class MainWindow(QMainWindow):
             if camera:
                 say("Looking for cameras...")
                 self._rescan_cameras(background=True)
-                if self.cam_combo.count() == 0:
+                if self.cam_combo.count() == 0 and not pyspin_setup.pyspin_installed():
+                    self.lbl_camera.setText(NO_PYSPIN_TEXT)
+                    self.chip_camera.set_state(False, "no PySpin", warn=True)
+                    log.warning("PySpin is not installed: no camera can be used")
+                    self._startup_notes.append("Camera: PySpin not installed")
+                    done += 2
+                    say("PySpin is not installed, so the camera cannot be used.", done)
+                elif self.cam_combo.count() == 0:
                     self.lbl_camera.setText("No camera found. Check the USB connection, then Rescan.")
                     self.chip_camera.set_state(False, "none found", warn=True)
                     log.warning("no camera found at startup")
@@ -5110,6 +5169,11 @@ class MainWindow(QMainWindow):
 
     def _auto_connect_camera(self) -> None:
         self._rescan_cameras()
+        if self.cam_combo.count() == 0 and not pyspin_setup.pyspin_installed():
+            self.lbl_camera.setText(NO_PYSPIN_TEXT)
+            self.chip_camera.set_state(False, "no PySpin", warn=True)
+            log.warning("PySpin is not installed: no camera can be used")
+            return
         if self.cam_combo.count() == 0:
             self.lbl_camera.setText("No camera found. Check the USB connection, then Rescan.")
             self.chip_camera.set_state(False, "none found", warn=True)
@@ -5129,6 +5193,14 @@ class MainWindow(QMainWindow):
             info = self.camera.open()
         except Exception as exc:  # noqa: BLE001
             self.camera = None
+            if not pyspin_setup.pyspin_installed():
+                self.lbl_camera.setText(NO_PYSPIN_TEXT)
+                self.chip_camera.set_state(False, "no PySpin", warn=True)
+                if announce:
+                    log.warning("camera did not open: %s", exc)
+                else:
+                    self._install_pyspin("PySpin is not installed, so the camera cannot be used.")
+                return
             self.lbl_camera.setText(str(exc))
             self.chip_camera.set_state(False, "unavailable", warn=True)
             if announce:
