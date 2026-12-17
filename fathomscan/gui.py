@@ -13593,6 +13593,49 @@ def _log_uncaught_errors() -> None:
     sys.excepthook, threading.excepthook = hook, thread_hook
 
 
+def _show_when_drawn(window) -> None:
+    """showMaximized(), but on Windows the window stays invisible (DWM-cloaked) until its first drawing is done:
+    otherwise Windows shows a screen-sized white rectangle for ~0.3 s before the dark window replaces it
+    (17 Dec 2026). The window exists, is maximised and is painted all the while - only not shown - and is
+    revealed on the next turn of the event loop after its first paint, or after 3 s whatever happens."""
+    if sys.platform != "win32":
+        window.showMaximized()
+        return
+    import ctypes                                                 # noqa: PLC0415
+    DWMWA_CLOAK = 13
+
+    def cloak(on: bool) -> bool:
+        try:
+            value = ctypes.c_int(1 if on else 0)
+            return ctypes.windll.dwmapi.DwmSetWindowAttribute(
+                ctypes.c_void_p(int(window.winId())), DWMWA_CLOAK, ctypes.byref(value), ctypes.sizeof(value)) == 0
+        except Exception:  # noqa: BLE001 - never let this stop the window appearing
+            return False
+
+    if not cloak(True):
+        window.showMaximized()
+        return
+    state = {"done": False}
+
+    def reveal():
+        if state["done"]:
+            return
+        state["done"] = True
+        window.removeEventFilter(watcher)
+        cloak(False)
+
+    class _FirstPaint(QObject):
+        def eventFilter(self, obj, ev):                           # noqa: N802
+            if obj is window and ev.type() == QEvent.Paint and not state["done"]:
+                QTimer.singleShot(0, reveal)
+            return False
+
+    watcher = _FirstPaint(window)
+    window.installEventFilter(watcher)
+    QTimer.singleShot(3000, reveal)
+    window.showMaximized()
+
+
 def main(splash=None) -> int:
     """The application. `splash`: the small window python -m fathomscan shows while this module loads, closed
     once the main window is up (its QApplication is the one used)."""
@@ -13649,19 +13692,14 @@ def main(splash=None) -> int:
     taskbar.Identity("HattoriLab.FathomScan", "FathomScan", package / "assets" / "fathomscan.ico",
                      relaunch).install(app)
     window = MainWindow()
-    # A 3-D view added to a window already on screen makes Windows destroy and recreate the whole window - it
-    # vanished and came back ~90 s after start, when the idle warm-up added its view (23 Oct 2026). An empty
-    # one made before the first show gives the window that surface from the start (23 ms, the import).
-    try:
-        from PySide6.QtQuickWidgets import QQuickWidget              # noqa: PLC0415
-        surface = QWidget(window)
-        QVBoxLayout(surface).addWidget(QQuickWidget())
-        surface.hide()
-    except Exception as exc:  # noqa: BLE001 - without it the window is only recreated once
-        log.debug("3-D surface: %s", exc)
+    # No 3-D surface is made before the first show any more. One was (23 Oct 2026: a 3-D view added to a window
+    # already on screen made Windows destroy and recreate it, ~90 s after start). It made the whole window flash
+    # white whenever it was activated again - at every launch, when the startup popup closed - and the idle
+    # warm-up's hidden 3-D view no longer recreates the window without it (17 Dec 2026: camera connected, 3 runs
+    # each; with it 3 of 3 flashed, without it 0 of 3, and the window kept its handle through the warm-up).
     # Maximised, not merely large: the mosaic and the log both want the room,
     # and this comes after any restored geometry so it always wins.
-    window.showMaximized()
+    _show_when_drawn(window)
     if splash is not None:
         splash.finish(window)
     # The stitcher's compiled inner loop is compiled - or read back from
