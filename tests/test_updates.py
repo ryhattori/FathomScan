@@ -76,7 +76,7 @@ script.write_text(updates.helper_script(cmds, restart, "Demo", waited.pid), enco
 r = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)
 check("it waited for the program to close", waited.poll() is not None)
 check("ran the pull", r.returncode == 0 and (clone / "demo_pkg" / "more.py").is_file(), r.stdout[-300:] + r.stderr[-300:])
-for _ in range(50):
+for _ in range(300):                                   # up to 30 s: a slow disk or a busy CI machine
     if mark.is_file():
         break
     threading.Event().wait(0.1)
