@@ -13571,10 +13571,33 @@ def _claim_taskbar_identity() -> None:
         log.debug("could not set the taskbar identity: %s", exc)
 
 
+def _log_uncaught_errors() -> None:
+    """Errors nothing caught written into the log (fathomscan.log), on the main thread and on any other. Started
+    without a console (pythonw.exe: the shortcuts, the installer's fathomscan.exe, a restart after an update) their
+    tracebacks went nowhere; with a console they still print there too."""
+    before, before_thread = sys.excepthook, threading.excepthook
+
+    def hook(kind, value, tb):
+        if not issubclass(kind, KeyboardInterrupt):
+            log.critical("uncaught error", exc_info=(kind, value, tb))
+        if sys.stderr is not None:
+            before(kind, value, tb)
+
+    def thread_hook(args):
+        if args.exc_type is not SystemExit:
+            log.critical("uncaught error on thread %s", getattr(args.thread, "name", "?"),
+                         exc_info=(args.exc_type, args.exc_value, args.exc_traceback))
+        if sys.stderr is not None:
+            before_thread(args)
+
+    sys.excepthook, threading.excepthook = hook, thread_hook
+
+
 def main(splash=None) -> int:
     """The application. `splash`: the small window python -m fathomscan shows while this module loads, closed
     once the main window is up (its QApplication is the one used)."""
     logging.basicConfig(level=logging.INFO)
+    _log_uncaught_errors()
     # The lamp is switched off by the acquisition thread the moment its frame
     # arrives, and that thread has to re-acquire the GIL to do it. At CPython's
     # default 5 ms switch interval a busy GUI thread - which is exactly what a
@@ -13609,8 +13632,13 @@ def main(splash=None) -> int:
     # pinned (taskbar.py). Left to itself Windows calls the button "Python" and its icon went blank after start-up.
     from . import taskbar                                       # noqa: PLC0415
     package = Path(__file__).resolve().parent
+    # A pinned button starts it windowless (pythonw.exe), as the shortcuts do: run_fathomscan.bat - or python.exe -
+    # kept a console window open beside the application (17 Dec 2026).
+    windowless = Path(sys.executable).with_name("pythonw.exe")
+    relaunch = (f'"{windowless}" -m fathomscan' if sys.platform == "win32" and windowless.is_file()
+                else taskbar.relaunch_command("fathomscan", package.parent / "run_fathomscan.bat"))
     taskbar.Identity("HattoriLab.FathomScan", "FathomScan", package / "assets" / "fathomscan.ico",
-                     taskbar.relaunch_command("fathomscan", package.parent / "run_fathomscan.bat")).install(app)
+                     relaunch).install(app)
     window = MainWindow()
     # A 3-D view added to a window already on screen makes Windows destroy and recreate the whole window - it
     # vanished and came back ~90 s after start, when the idle warm-up added its view (23 Oct 2026). An empty
