@@ -13634,9 +13634,18 @@ def main(splash=None) -> int:
     package = Path(__file__).resolve().parent
     # A pinned button starts it windowless (pythonw.exe), as the shortcuts do: run_fathomscan.bat - or python.exe -
     # kept a console window open beside the application (17 Dec 2026).
+    # Run from its folder (not installed into the environment, as run_fathomscan.bat does it) the folder is named in
+    # the command: a pin starts in no folder of its own, and `-m fathomscan` alone found nothing and quit silently.
     windowless = Path(sys.executable).with_name("pythonw.exe")
-    relaunch = (f'"{windowless}" -m fathomscan' if sys.platform == "win32" and windowless.is_file()
-                else taskbar.relaunch_command("fathomscan", package.parent / "run_fathomscan.bat"))
+    if sys.platform == "win32" and windowless.is_file():
+        from importlib.util import find_spec                     # noqa: PLC0415
+        source = package.parent
+        installed = find_spec("fathomscan") is not None and not (source / "pyproject.toml").is_file()
+        relaunch = (f'"{windowless}" -m fathomscan' if installed else
+                    f'"{windowless}" -c "import runpy, sys; sys.path.insert(0, r\'{source}\'); '
+                    f'runpy.run_module(\'fathomscan\', run_name=\'__main__\', alter_sys=True)"')
+    else:
+        relaunch = taskbar.relaunch_command("fathomscan", package.parent / "run_fathomscan.bat")
     taskbar.Identity("HattoriLab.FathomScan", "FathomScan", package / "assets" / "fathomscan.ico",
                      relaunch).install(app)
     window = MainWindow()
