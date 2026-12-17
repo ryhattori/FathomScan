@@ -350,9 +350,12 @@ class Camera:
     def _conflicting_clients(cls) -> list[str]:
         """Running processes known to hold a Spinnaker camera exclusively."""
         try:
+            # no window of its own: started without a console (pythonw.exe), tasklist flashed one at every
+            # camera connection (17 Dec 2026)
             out = subprocess.run(
                 ["tasklist", "/FO", "CSV", "/NH"],
                 capture_output=True, text=True, timeout=10, check=False,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             ).stdout
         except Exception as exc:  # noqa: BLE001
             log.debug("process check unavailable: %s", exc)
