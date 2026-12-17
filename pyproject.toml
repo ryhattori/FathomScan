@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fathomscan"
-version = "1.0.0"
+version = "1.0.1"
 description = "Multi-channel tile-scan acquisition and stitching for whole-slide fluorescence microscopy on a Zaber Nucleus stage"
 readme = "README.md"
 requires-python = ">=3.10"

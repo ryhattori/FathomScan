@@ -8,7 +8,7 @@ authors:
     affiliation: "University of Florida"
 repository-code: "https://github.com/ryhattori/FathomScan"
 license: GPL-3.0-or-later
-version: 1.0.0
+version: 1.0.1
 abstract: >-
   FathomScan turns a motorized microscope (Zaber Nucleus) into an adaptive
   whole-slide fluorescence scanner. One program drives the stage, focus,
