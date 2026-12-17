@@ -24,6 +24,7 @@ AppPublisher=Hattori Lab, University of Florida
 AppPublisherURL=https://github.com/ryhattori/FathomScan
 DefaultDirName={localappdata}\Programs\FathomScan
 DisableProgramGroupPage=yes
+DisableWelcomePage=no
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -32,7 +33,12 @@ OutputBaseFilename=FathomScan-Setup-{#AppVersion}-{#Commit}
 SetupIconFile=..\fathomscan\assets\fathomscan.ico
 UninstallDisplayIcon={app}\fathomscan.ico
 UninstallDisplayName=FathomScan
-WizardStyle=modern
+; The programs' dark look (as the update and install windows), in any Windows theme: the windows' background, and
+; the mark beside the first and last pages and at the top of the others (installer/make_wizard_images.py)
+WizardStyle=modern dark
+WizardBackColor=#0d1117
+WizardImageFile=wizard\large-100.bmp,wizard\large-125.bmp,wizard\large-150.bmp,wizard\large-200.bmp
+WizardSmallImageFile=wizard\small-100.bmp,wizard\small-125.bmp,wizard\small-150.bmp,wizard\small-200.bmp
 Compression=lzma2
 SolidCompression=yes
 CloseApplications=yes
@@ -50,6 +56,8 @@ Source: "{#Stage}\requirements.txt"; DestDir: "{app}\setup"; Flags: ignoreversio
 Source: "{#Stage}\install.json"; DestDir: "{app}\setup"; Flags: ignoreversion
 Source: "{#Stage}\*.whl"; DestDir: "{app}\setup"; Flags: ignoreversion
 Source: "install_env.ps1"; DestDir: "{app}\setup"; Flags: ignoreversion
+Source: "install_window.ps1"; DestDir: "{app}\setup"; Flags: ignoreversion
+Source: "..\fathomscan\assets\fathomscan-256.png"; DestDir: "{app}\setup"; DestName: "icon.png"; Flags: ignoreversion
 Source: "..\fathomscan\assets\fathomscan.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [InstallDelete]
@@ -159,25 +167,45 @@ begin
     Result := 0;
 end;
 
+{ The environment is built by install_env.ps1: shown by install_window.ps1 (the updater's look, no console), or, in a
+  silent install, run hidden. }
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   ResultCode: Integer;
-  Params, Wheel: String;
+  Script, Params, Wheel: String;
 begin
   if CurStep = ssPostInstall then
   begin
-    WizardForm.StatusLabel.Caption := 'Building FathomScan''s Python environment (downloads about 1 GB; a window shows the progress)...';
-    Params := '-NoProfile -ExecutionPolicy Bypass -File "' + ExpandConstant('{app}\setup\install_env.ps1') +
+    WizardForm.StatusLabel.Caption := 'Building FathomScan''s Python environment (downloads about 1 GB)...';
+    if WizardSilent then
+      Script := 'install_env.ps1'
+    else
+      Script := 'install_window.ps1';
+    Params := '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + ExpandConstant('{app}\setup\') + Script +
               '" -App "' + ExpandConstant('{app}') + '"';
     Wheel := Trim(PySpinPage.Values[0]);
     if (Wheel <> '') and FileExists(Wheel) then
       Params := Params + ' -PySpin "' + Wheel + '"';
-    if not Exec('powershell.exe', Params, '', SW_SHOW, ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
+    if not Exec('powershell.exe', Params, '', SW_HIDE, ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
     begin
-      SuppressibleMsgBox('FathomScan''s Python environment could not be built (code ' + IntToStr(ResultCode) + ').' + #13#10 + #13#10 +
-             'Check the internet connection and run the installer again. The log is' + #13#10 +
-             ExpandConstant('{app}\setup\install.log'), mbError, MB_OK, IDOK);
       EnvFailed := True;
+      if WizardSilent then
+        SuppressibleMsgBox('FathomScan''s Python environment could not be built (code ' + IntToStr(ResultCode) + ').' + #13#10 + #13#10 +
+               'Check the internet connection and run the installer again. The log is' + #13#10 +
+               ExpandConstant('{app}\setup\install.log'), mbError, MB_OK, IDOK);
     end;
+  end;
+end;
+
+{ The last page says so when the environment was not built (the window has said why). }
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if (CurPageID = wpFinished) and EnvFailed then
+  begin
+    WizardForm.FinishedHeadingLabel.Caption := 'FathomScan is not installed yet';
+    WizardForm.FinishedLabel.Caption := 'Its Python environment could not be built, or the installation was stopped. ' +
+      'Check the internet connection and run the installer again.' + #13#10 + #13#10 + 'The log is ' +
+      ExpandConstant('{app}\setup\install.log');
+    WizardForm.RunList.Visible := False;
   end;
 end;

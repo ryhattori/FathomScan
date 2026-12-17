@@ -45,8 +45,10 @@ another DEPTH checkout).
 | `constraints.txt` | the package versions the programs are tested with; the build holds the pins to them |
 | `fathomscan.iss` | the Inno Setup script: files, the PySpin page, shortcuts, uninstall, running `install_env.ps1` |
 | `install_env.ps1` | runs on the user's PC: Python, the environment, the packages, PySpin, a check; log in `setup\install.log` |
+| `install_window.ps1` | the window shown while `install_env.ps1` runs (the update window's look): steps, how much has been downloaded, the output on request, Stop |
+| `make_wizard_images.py` | draws `wizard/*.bmp`, the mark beside and above the setup wizard's pages (dark, as the windows) |
 
-`build_installer.py`, `constraints.txt` and `install_env.ps1` are the same in both repositories.
+`build_installer.py`, `constraints.txt`, `install_env.ps1`, `install_window.ps1` and `make_wizard_images.py` are the same in both repositories.
 
 A silent install (for several PCs): `FathomScan-Setup-....exe /VERYSILENT /SUPPRESSMSGBOXES /PYSPIN="<wheel>"`; the
 exit code is 1 when the environment could not be built.
